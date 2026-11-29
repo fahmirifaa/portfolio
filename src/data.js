@@ -76,6 +76,7 @@ export const projects = [
     description:
       "Network scanner dan security toolkit: TCP connect scan paralel, UDP probe, audit TLS/HTTP, korelasi CVE, dan skor risiko A–F. Laporan bisa diekspor ke HTML, PDF, CSV, JSON, dan Nmap XML; hasil build berupa .exe dan APK.",
     tags: ["Python", "PySide6", "Flutter", "CVE", "TLS/HTTP"],
+    result: "7 tab tool aktif, 5 format ekspor laporan (HTML, PDF, CSV, JSON, Nmap XML), dan build .exe + APK yang bisa dijalankan.",
     github: "",
     demo: "",
   },
@@ -86,6 +87,7 @@ export const projects = [
     description:
       "Replikasi studi dengan ResNet34 dan MobileNetV2 pada dataset Kaggle 4 kelas. Akurasi replikasi 95,58% (MobileNetV2) dan 94,19% (ResNet34), dibanding paper acuan 99,66%. Laporan lengkap memuat grafik, confusion matrix, dan model hasil latih.",
     tags: ["ResNet34", "MobileNetV2", "PyTorch", "Citra medis"],
+    result: "Akurasi replikasi 95,58% (MobileNetV2) dan 94,19% (ResNet34), dengan laporan lengkap berisi grafik, confusion matrix, dan model hasil latih.",
     github: "",
     demo: "",
   },
@@ -96,6 +98,7 @@ export const projects = [
     description:
       "Skrip Python untuk pengambilan literatur, screening, ekstraksi data, dan diagram PRISMA. 132 record disaring menjadi 21 studi yang dimasukkan, dengan 95 baris ekstraksi data, lalu disusun menjadi draf SLR.",
     tags: ["Python", "SLR", "PRISMA"],
+    result: "132 record disaring menjadi 21 studi terpilih, menghasilkan 95 baris ekstraksi data, diagram PRISMA, dan draf SLR.",
     github: "",
     demo: "",
   },
@@ -106,6 +109,7 @@ export const projects = [
     description:
       "Kompresi dan rekonstruksi citra mamografi MIAS serta ultrasound BUSI. Pada 65 citra MIAS, rasio kompresi rata-rata 4,12x dan PSNR rata-rata 60,89 dB.",
     tags: ["Citra medis", "Kompresi", "MIAS", "BUSI"],
+    result: "Pada 65 citra MIAS: rasio kompresi rata-rata 4,12x dan PSNR rata-rata 60,89 dB.",
     github: "",
     demo: "",
   },

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Lenis from "lenis";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -8,21 +9,45 @@ import Journey from "./components/Journey";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
+const THEMES = ["light", "dark", "forest", "sunset"];
+
 export default function App() {
-  const [theme, setTheme] = useState(() =>
-    document.documentElement.classList.contains("dark") ? "dark" : "light"
-  );
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = localStorage.getItem("theme");
+      return THEMES.includes(saved) ? saved : "dark";
+    } catch {
+      return "dark";
+    }
+  });
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
+    document.documentElement.classList.remove(...THEMES);
+    document.documentElement.classList.add(theme);
     try {
       localStorage.setItem("theme", theme);
     } catch (e) {}
   }, [theme]);
 
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const lenis = new Lenis({ smoothWheel: true, lerp: 0.09 });
+    let frame;
+    const loop = (time) => {
+      lenis.raf(time);
+      frame = requestAnimationFrame(loop);
+    };
+    frame = requestAnimationFrame(loop);
+    return () => {
+      cancelAnimationFrame(frame);
+      lenis.destroy();
+    };
+  }, []);
+
   return (
     <>
-      <Navbar theme={theme} onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))} />
+      <div className="aurora" aria-hidden="true" />
+      <Navbar theme={theme} onThemeChange={setTheme} />
       <main>
         <Hero />
         <About />

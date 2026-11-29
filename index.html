@@ -12,9 +12,9 @@
     <script>
       // Terapkan tema sebelum halaman tampil supaya tidak berkedip
       try {
-        var t = localStorage.getItem("theme");
-        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        if (t === "dark") document.documentElement.classList.add("dark");
+        var t = localStorage.getItem("theme") || "dark";
+        if (!["light", "dark", "forest", "sunset"].includes(t)) t = "dark";
+        document.documentElement.classList.add(t);
       } catch (e) {}
     </script>
   </head>

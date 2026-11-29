@@ -28,13 +28,13 @@ export default function Projects() {
         ))}
       </div>
 
-      <motion.ul variants={stagger} className="border-t border-line">
+      <motion.ul variants={stagger} className="space-y-4">
         {visible.map((p) => (
           <motion.li
             key={p.title}
             variants={fadeUp}
             whileHover={{ x: 6 }}
-            className="group grid gap-4 border-b border-line py-7 md:grid-cols-5 md:gap-8"
+            className="group grid gap-4 rounded-2xl border border-line bg-surface/45 p-5 backdrop-blur md:grid-cols-5 md:gap-8"
           >
             <div className="md:col-span-2">
               <h3 className="font-display text-2xl font-medium leading-snug transition-colors group-hover:text-brand">
@@ -45,6 +45,11 @@ export default function Projects() {
 
             <div className="md:col-span-3">
               <p className="leading-relaxed">{p.description}</p>
+              {p.result && (
+                <p className="mt-3 rounded-lg border-l-2 border-brand bg-brand/5 px-3 py-2 text-sm leading-relaxed">
+                  <span className="font-semibold text-brand">Hasil: </span>{p.result}
+                </p>
+              )}
               <ul className="mt-4 flex flex-wrap gap-2">
                 {p.tags.map((t) => (
                   <li key={t} className="rounded-full border border-line px-3 py-1 text-xs text-muted">

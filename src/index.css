@@ -2,15 +2,16 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ============================================================
-   WARNA: ganti di sini untuk mengubah tampilan seluruh website
+   TEMA: ganti kelas di <html> untuk mengubah seluruh website
    ============================================================ */
 :root {
-  --paper: #f2f5f9;      /* latar halaman */
-  --surface: #ffffff;    /* latar kotak/tombol sekunder */
-  --ink: #0f1a2e;        /* teks utama */
-  --muted: #56637a;      /* teks sekunder */
-  --line: #d5dce7;       /* garis pemisah */
-  --brand: #d93a14;      /* warna aksen (tautan, hover) */
+  --paper: #f2f5f9;
+  --surface: #ffffff;
+  --ink: #0f1a2e;
+  --muted: #56637a;
+  --line: #d5dce7;
+  --brand: #d93a14;
+  --glow: rgba(217, 58, 20, 0.18);
 }
 .dark {
   --paper: #0d1524;
@@ -19,6 +20,25 @@
   --muted: #9aa8bf;
   --line: #25344e;
   --brand: #ff7a52;
+  --glow: rgba(255, 122, 82, 0.16);
+}
+.forest {
+  --paper: #0a1512;
+  --surface: #11241f;
+  --ink: #e7f5ee;
+  --muted: #9db9ad;
+  --line: #25443a;
+  --brand: #42d392;
+  --glow: rgba(66, 211, 146, 0.16);
+}
+.sunset {
+  --paper: #1a1015;
+  --surface: #2a1820;
+  --ink: #fff1e8;
+  --muted: #d1a8b5;
+  --line: #4a2b38;
+  --brand: #ff8a5b;
+  --glow: rgba(255, 138, 91, 0.2);
 }
 
 @theme inline {
@@ -52,7 +72,7 @@
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    transition: background-color 0.3s, color 0.3s;
+    transition: background-color 0.5s, color 0.5s;
   }
   ::selection { background: var(--brand); color: var(--paper); }
   a:focus-visible, button:focus-visible {
@@ -61,6 +81,42 @@
     border-radius: 4px;
   }
 }
+
+/* ============================================================
+   LATAR DINAMIS + MARQUEE (ringan, CSS saja)
+   ============================================================ */
+#root { position: relative; z-index: 1; }
+
+.aurora {
+  position: fixed;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.7;
+  filter: blur(90px);
+  background:
+    radial-gradient(circle at 18% 22%, var(--glow), transparent 42%),
+    radial-gradient(circle at 82% 30%, var(--glow), transparent 38%),
+    radial-gradient(circle at 50% 85%, var(--glow), transparent 45%);
+  animation: aurora 20s ease-in-out infinite alternate;
+}
+@keyframes aurora {
+  from { transform: translate3d(-3%, -2%, 0) scale(1); }
+  to   { transform: translate3d(3%, 4%, 0) scale(1.12); }
+}
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

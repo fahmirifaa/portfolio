@@ -1,50 +1,72 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll } from "framer-motion";
+import { Palette } from "lucide-react";
 import { profile, nav } from "../data";
-import { SunIcon, MoonIcon, MenuIcon, CloseIcon } from "./Icons";
+import { MenuIcon, CloseIcon } from "./Icons";
 
-export default function Navbar({ theme, onToggleTheme }) {
+const THEMES = ["light", "dark", "forest", "sunset"];
+const LABELS = { light: "Terang", dark: "Malam", forest: "Hutan", sunset: "Senja" };
+
+export default function Navbar({ theme, onThemeChange }) {
   const [open, setOpen] = useState(false);
-  const dark = theme === "dark";
+  const { scrollYProgress } = useScroll();
+  const nextTheme = () => onThemeChange(THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/85 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-line bg-paper/80 backdrop-blur-xl">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5" aria-label="Navigasi utama">
-        <a href="#home" className="font-display text-2xl font-semibold tracking-tight">
-          {profile.shortName}
-        </a>
+        <motion.a
+          href="#home"
+          whileHover={{ scale: 1.06 }}
+          className="font-display text-2xl font-semibold tracking-tight"
+        >
+          {profile.shortName}<span className="text-brand">.</span>
+        </motion.a>
 
         <ul className="hidden items-center gap-8 md:flex">
-          {nav.map((item) => (
-            <li key={item.href}>
-              <a href={item.href} className="text-sm text-muted transition-colors hover:text-ink">
+          {nav.map((item, i) => (
+            <motion.li
+              key={item.href}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.08 * i }}
+            >
+              <a href={item.href} className="text-sm text-muted transition-colors hover:text-brand">
                 {item.label}
               </a>
-            </li>
+            </motion.li>
           ))}
         </ul>
 
         <div className="flex items-center gap-2">
-          <button
+          <motion.button
             type="button"
-            onClick={onToggleTheme}
-            aria-label={dark ? "Ganti ke mode terang" : "Ganti ke mode gelap"}
-            className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink transition-colors hover:border-ink"
+            onClick={nextTheme}
+            whileTap={{ scale: 0.92 }}
+            aria-label={`Ganti tema, sekarang ${LABELS[theme]}`}
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-line px-3 text-xs font-medium text-ink transition-colors hover:border-brand hover:text-brand"
           >
-            {dark ? <SunIcon /> : <MoonIcon />}
-          </button>
+            <Palette size={16} />
+            <span className="hidden sm:inline">{LABELS[theme]}</span>
+          </motion.button>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Tutup menu" : "Buka menu"}
-            className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink transition-colors hover:border-ink md:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink transition-colors hover:border-brand md:hidden"
           >
             {open ? <CloseIcon /> : <MenuIcon />}
           </button>
         </div>
       </nav>
+
+      <motion.div
+        style={{ scaleX: scrollYProgress }}
+        className="h-0.5 w-full origin-left bg-brand"
+        aria-hidden="true"
+      />
 
       <AnimatePresence>
         {open && (
