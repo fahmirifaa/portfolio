@@ -19,6 +19,31 @@ export default function Skills() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
+            {g.proof?.length > 0 && (
+              <div className="mt-5 border-t border-line pt-3">
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-brand">Bukti</p>
+                <ul className="mt-2 flex flex-wrap gap-3">
+                  {g.proof.map((p) => (
+                    <li key={p.slug}>
+                      <a
+                        href={`#project-${p.slug}`}
+                        className="group block w-28 overflow-hidden rounded-lg border border-line bg-black/10 transition-colors hover:border-brand"
+                      >
+                        <img
+                          src={`${import.meta.env.BASE_URL}${p.image}`}
+                          alt={p.label}
+                          loading="lazy"
+                          className="h-16 w-full object-contain p-1"
+                        />
+                        <span className="block truncate px-2 py-1 text-[10px] text-muted group-hover:text-brand">
+                          {p.label} ↗
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </motion.div>
         ))}
       </motion.div>
