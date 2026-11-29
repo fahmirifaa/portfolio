@@ -1,20 +1,19 @@
 // ============================================================
 //  SEMUA ISI WEBSITE ADA DI FILE INI.
-//  Cari tanda [ ... ] untuk bagian yang masih harus Anda isi.
 // ============================================================
 
 export const profile = {
   name: "Ahmad Fahmirifa Fahrurozi",
   shortName: "Fahmi",
-  headline: "Fahmi meneliti machine learning untuk citra medis.",
+  headline: "Fahmi membangun aplikasi AI dan keamanan jaringan.",
   intro:
-    "Mahasiswa Fakultas Sains dan Teknologi UIN Sultan Maulana Hasanuddin Banten. Saya mereplikasi paper, menulis jurnal, dan membangun website.",
-  location: "Banten, Indonesia",
-  email: "emailkamu@example.com", // [ganti dengan email Anda]
-  github: "https://github.com/username", // [ganti dengan akun GitHub Anda]
-  linkedin: "https://www.linkedin.com/in/username", // [ganti, atau kosongkan "" agar disembunyikan]
-  cv: "", // contoh: "cv-fahmi.pdf" (taruh file di folder public/). Kosongkan jika tidak ada.
-  photo: "", // contoh: "foto.jpg" (taruh file di folder public/). Kosongkan jika tidak ada.
+    "Mahasiswa Informatika UIN Sultan Maulana Hasanuddin Banten. Saya mereplikasi riset deep learning untuk citra medis, membangun toolkit keamanan jaringan, dan menyusun systematic literature review.",
+  location: "Serang, Indonesia",
+  email: "ahmadfahmirifafahruroji@gmail.com",
+  github: "https://github.com/fahmirifaa",
+  linkedin: "",
+  cv: "cv-fahmi.pdf",
+  photo: "",
   figureCaption: "Gambar 1. Ilustrasi peta aktivasi pada irisan citra medis (dekoratif).",
 };
 
@@ -28,107 +27,85 @@ export const nav = [
 
 export const about = {
   paragraphs: [
-    "Saya tertarik pada machine learning, terutama untuk citra medis: dari klasifikasi tumor otak sampai kompresi citra mamografi.",
-    "Cara kerja saya: membaca paper, mereplikasi metodenya, lalu menuliskan hasilnya dalam laporan, presentasi, dan jurnal. Di luar riset, saya membangun website dengan React.",
-    "[Tambahkan cerita singkat: motivasi, minat, atau target karier Anda.]",
+    "Saya tertarik pada kecerdasan buatan, terutama deep learning untuk citra medis: klasifikasi tumor otak, kompresi mamografi MIAS, dan ultrasound BUSI.",
+    "Saya juga membangun aplikasi keamanan jaringan. PortGuard/CyberHunt berjalan sebagai desktop PySide6, CLI, dan Android Flutter untuk port scanning, audit TLS/HTTP, korelasi CVE, serta skor risiko A–F.",
+    "Kegiatan lain: mereplikasi paper, menulis laporan ilmiah, dan membangun pipeline Python untuk systematic literature review. Saat ini saya terbuka untuk kesempatan magang.",
   ],
   facts: [
     { label: "Kampus", value: "UIN Sultan Maulana Hasanuddin Banten" },
-    { label: "Fakultas", value: "Sains dan Teknologi" },
-    { label: "Fokus", value: "Machine learning dan citra medis" },
-    { label: "Bahasa", value: "Indonesia dan Inggris" },
+    { label: "Program", value: "Informatika (S1)" },
+    { label: "Fokus", value: "AI, keamanan jaringan, citra medis" },
+    { label: "Bahasa", value: "Indonesia, Inggris (Pre-Intermediate)" },
   ],
 };
 
 export const skillGroups = [
   {
-    title: "Machine learning",
+    title: "Kecerdasan buatan",
     items: [
-      "Convolutional neural network",
-      "ResNet dan EfficientNet",
-      "Autoencoder",
-      "Prediksi churn dan segmentasi",
-      "Replikasi paper",
+      "Python (PyTorch, TensorFlow/Keras)",
+      "Deep learning & citra medis",
+      "Machine learning: klasifikasi & clustering",
+      "Replikasi paper & penulisan ilmiah",
+      "Pipeline systematic literature review",
     ],
   },
   {
-    title: "Citra medis",
-    items: ["Klasifikasi tumor otak", "Kompresi citra mamografi", "Penulisan paper jurnal"],
+    title: "Keamanan & aplikasi",
+    items: ["Tool keamanan jaringan", "PySide6", "Flutter", "React & Framer Motion"],
   },
   {
-    title: "Web",
-    items: ["React dan Vite", "Tailwind CSS", "Node.js dan Express", "MySQL dan Prisma"],
-  },
-  {
-    title: "Alat",
-    items: ["Python", "Jupyter Notebook", "Git dan GitHub"],
+    title: "Pendukung",
+    items: ["Git & GitHub", "Jupyter Notebook", "Microsoft Word & Excel", "Kerja sama tim"],
   },
 ];
 
 export const categories = [
   { id: "all", label: "Semua" },
   { id: "ml", label: "Machine learning" },
-  { id: "web", label: "Web" },
+  { id: "security", label: "Keamanan" },
+  { id: "research", label: "Riset" },
 ];
 
 // Kosongkan "github" atau "demo" (dengan "") jika tidak ada. Tombolnya otomatis hilang.
 export const projects = [
   {
-    title: "Klasifikasi tumor otak dengan ResNet34",
+    title: "PortGuard / CyberHunt",
+    type: "Aplikasi desktop, CLI, dan Android",
+    category: "security",
+    description:
+      "Network scanner dan security toolkit: TCP connect scan paralel, UDP probe, audit TLS/HTTP, korelasi CVE, dan skor risiko A–F. Laporan bisa diekspor ke HTML, PDF, CSV, JSON, dan Nmap XML; hasil build berupa .exe dan APK.",
+    tags: ["Python", "PySide6", "Flutter", "CVE", "TLS/HTTP"],
+    github: "",
+    demo: "",
+  },
+  {
+    title: "Replikasi klasifikasi tumor otak (MRI)",
     type: "Replikasi paper",
     category: "ml",
     description:
-      "Replikasi penelitian Shahin (2025) yang mengklasifikasikan tumor otak menggunakan arsitektur ResNet34.",
-    tags: ["ResNet34", "Deep learning", "Citra medis"],
+      "Replikasi studi dengan ResNet34 dan MobileNetV2 pada dataset Kaggle 4 kelas. Akurasi replikasi 95,58% (MobileNetV2) dan 94,19% (ResNet34), dibanding paper acuan 99,66%. Laporan lengkap memuat grafik, confusion matrix, dan model hasil latih.",
+    tags: ["ResNet34", "MobileNetV2", "PyTorch", "Citra medis"],
     github: "",
     demo: "",
   },
   {
-    title: "Kompresi citra mamografi near-lossless",
-    type: "Paper jurnal",
+    title: "Pipeline systematic literature review",
+    type: "Tugas Metode Penelitian",
+    category: "research",
+    description:
+      "Skrip Python untuk pengambilan literatur, screening, ekstraksi data, dan diagram PRISMA. 132 record disaring menjadi 21 studi yang dimasukkan, dengan 95 baris ekstraksi data, lalu disusun menjadi draf SLR.",
+    tags: ["Python", "SLR", "PRISMA"],
+    github: "",
+    demo: "",
+  },
+  {
+    title: "Kompresi citra medis MIAS & BUSI",
+    type: "Riset citra medis",
     category: "ml",
     description:
-      "Penelitian dan penulisan paper jurnal tentang kompresi citra mamografi dengan kualitas near-lossless.",
-    tags: ["Citra medis", "Kompresi citra", "Paper jurnal"],
-    github: "",
-    demo: "",
-  },
-  {
-    title: "Klasifikasi penyakit tanaman",
-    type: "Proyek UAS",
-    category: "ml",
-    description: "Klasifikasi penyakit tanaman pada dataset PlantVillage menggunakan EfficientNetB0.",
-    tags: ["EfficientNetB0", "PlantVillage", "Deep learning"],
-    github: "",
-    demo: "",
-  },
-  {
-    title: "Prediksi churn dan segmentasi pelanggan telekomunikasi",
-    type: "Replikasi paper",
-    category: "ml",
-    description:
-      "Replikasi kerangka kerja Wu dkk. (2021) yang menggabungkan prediksi churn dan segmentasi pelanggan pada dataset IBM Telco.",
-    tags: ["Churn", "Segmentasi", "IBM Telco"],
-    github: "",
-    demo: "",
-  },
-  {
-    title: "Deteksi penipuan kartu kredit dengan autoencoder",
-    type: "Replikasi paper",
-    category: "ml",
-    description:
-      "Replikasi penelitian Lin dan Jiang (2021) tentang deteksi penipuan kartu kredit menggunakan autoencoder.",
-    tags: ["Autoencoder", "Unsupervised learning", "Anomaly detection"],
-    github: "",
-    demo: "",
-  },
-  {
-    title: "Website company profile Dewa Tirta Lestari",
-    type: "Proyek web",
-    category: "web",
-    description:
-      "Website company profile untuk depot air minum, dibangun full stack dengan React, Vite, Express, MySQL, dan Prisma.",
-    tags: ["React", "Vite", "Express", "MySQL", "Prisma"],
+      "Kompresi dan rekonstruksi citra mamografi MIAS serta ultrasound BUSI. Pada 65 citra MIAS, rasio kompresi rata-rata 4,12x dan PSNR rata-rata 60,89 dB.",
+    tags: ["Citra medis", "Kompresi", "MIAS", "BUSI"],
     github: "",
     demo: "",
   },
@@ -136,19 +113,18 @@ export const projects = [
 
 export const timeline = [
   {
-    title: "Mahasiswa, UIN Sultan Maulana Hasanuddin Banten",
-    period: "[Tahun masuk] sampai sekarang",
-    description: "Fakultas Sains dan Teknologi. [Isi program studi dan fokus perkuliahan.]",
+    title: "Mahasiswa Informatika, UIN Sultan Maulana Hasanuddin Banten",
+    period: "2024 – sekarang",
+    description: "Fakultas Sains dan Teknologi. Fokus pada kecerdasan buatan, keamanan jaringan, dan citra medis.",
   },
   {
-    title: "Co-author penelitian machine learning dan citra medis",
-    period: "[Isi periode]",
-    description:
-      "Terlibat dalam riset kolaboratif, termasuk replikasi paper klasifikasi tumor otak dan penulisan paper kompresi citra mamografi.",
+    title: "Kepala Departemen Pemberdayaan Aparatur Organisasi, HMPS Informatika",
+    period: "2025",
+    description: "Memimpin program pemberdayaan anggota bersama tim departemen.",
   },
   {
-    title: "[Pengalaman, organisasi, magang, atau sertifikasi lain]",
-    period: "[Isi periode]",
-    description: "[Isi deskripsi singkat, atau hapus blok ini.]",
+    title: "Anggota Departemen Pemberdayaan Aparatur Organisasi, HMPS Informatika",
+    period: "2026",
+    description: "Terus terlibat dalam kegiatan organisasi dan pengembangan anggota.",
   },
 ];
