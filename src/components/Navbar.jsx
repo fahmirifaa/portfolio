@@ -18,9 +18,19 @@ export default function Navbar({ theme, onThemeChange }) {
         <motion.a
           href="#home"
           whileHover={{ scale: 1.06 }}
-          className="font-display text-2xl font-semibold tracking-tight"
+          className="flex items-center gap-2.5"
+          aria-label={`${profile.name}, ke beranda`}
         >
-          {profile.shortName}<span className="text-brand">.</span>
+          <span className="relative grid h-9 w-9 place-items-center rounded-full bg-gradient-to-tr from-brand via-brand/60 to-transparent p-[2px] shadow-lg shadow-brand/20">
+            <img
+              src={`${import.meta.env.BASE_URL}${profile.photo}`}
+              alt=""
+              className="h-full w-full rounded-full object-cover object-top ring-2 ring-paper"
+            />
+          </span>
+          <span className="font-display text-xl font-semibold tracking-tight">
+            {profile.shortName}<span className="text-brand">.</span>
+          </span>
         </motion.a>
 
         <ul className="hidden items-center gap-8 md:flex">

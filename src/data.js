@@ -56,7 +56,7 @@ export const skillGroups = [
   {
     title: "Keamanan & aplikasi",
     items: ["Tool keamanan jaringan", "PySide6", "Flutter", "React & Framer Motion"],
-    proof: [{ label: "Tampilan PortGuard", slug: "portguard", image: "project-portguard.png" }],
+    proof: [{ label: "Tampilan CyberHunt", slug: "portguard", image: "project-portguard.png" }],
   },
   {
     title: "Riset & pendukung",
@@ -76,11 +76,11 @@ export const categories = [
 export const projects = [
   {
     slug: "portguard",
-    title: "PortGuard / CyberHunt",
+    title: "CyberHunt",
     type: "Aplikasi desktop, CLI, dan Android",
     category: "security",
     image: "project-portguard.png",
-    imageAlt: "Tampilan aplikasi PortGuard CyberHunt",
+    imageAlt: "Tampilan aplikasi CyberHunt",
     description:
       "Network scanner dan security toolkit: TCP connect scan paralel, UDP probe, audit TLS/HTTP, korelasi CVE, dan skor risiko A–F. Laporan bisa diekspor ke HTML, PDF, CSV, JSON, dan Nmap XML; hasil build berupa .exe dan APK.",
     tags: ["Python", "PySide6", "Flutter", "CVE", "TLS/HTTP"],
