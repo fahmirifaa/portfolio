@@ -80,7 +80,7 @@ export const projects = [
     type: "Aplikasi desktop, CLI, dan Android",
     category: "security",
     image: "project-portguard.png",
-    imageAlt: "Tampilan aplikasi CyberHunt",
+    imageAlt: "Tampilan aplikasi CyberHunt di Android saat scan port selesai",
     description:
       "Network scanner dan security toolkit: TCP connect scan paralel, UDP probe, audit TLS/HTTP, korelasi CVE, dan skor risiko A–F. Laporan bisa diekspor ke HTML, PDF, CSV, JSON, dan Nmap XML; hasil build berupa .exe dan APK.",
     tags: ["Python", "PySide6", "Flutter", "CVE", "TLS/HTTP"],
