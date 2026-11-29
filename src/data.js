@@ -84,7 +84,7 @@ export const projects = [
     description:
       "Network scanner dan security toolkit: TCP connect scan paralel, UDP probe, audit TLS/HTTP, korelasi CVE, dan skor risiko A–F. Laporan bisa diekspor ke HTML, PDF, CSV, JSON, dan Nmap XML; hasil build berupa .exe dan APK.",
     tags: ["Python", "PySide6", "Flutter", "CVE", "TLS/HTTP"],
-    result: "7 tab tool aktif, 5 format ekspor laporan (HTML, PDF, CSV, JSON, Nmap XML), dan build .exe + APK yang bisa dijalankan.",
+    result: "16 tab utama aktif — 7 tab inti (Scanner, PCAP, Repeater, Crawler, Proxy, Decoder, Comparer) + 9 tab lanjutan (Dashboard, Security Analyzer, Intruder/Fuzzer, Traffic Monitor, Port Database, HTTP Inspector, Reports, Settings, Crypto Lab). Ekspor 5 format laporan dan build .exe + APK.",
     github: "",
     demo: "",
   },
