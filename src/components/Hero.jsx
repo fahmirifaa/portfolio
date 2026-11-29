@@ -1,8 +1,7 @@
+import { motion } from "framer-motion";
 import { profile } from "../data";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "./Icons";
-import ScanFigure from "./ScanFigure";
-
-const rise = (ms) => ({ animationDelay: `${ms}ms` });
+import { fadeUp, stagger } from "./Section";
 
 export default function Hero() {
   const socials = [
@@ -13,45 +12,51 @@ export default function Hero() {
 
   return (
     <section id="home" className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 sm:pt-20 lg:grid-cols-12 lg:gap-10 lg:pb-28">
-      <div className="lg:col-span-7">
-        <p className="animate-rise text-base text-muted" style={rise(0)}>
+      <motion.div variants={stagger} initial="hidden" animate="show" className="lg:col-span-7">
+        <motion.p variants={fadeUp} className="text-base text-muted">
           {profile.name}, {profile.location}
-        </p>
-        <h1
-          className="animate-rise mt-4 font-display text-[2.6rem] font-medium leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl"
-          style={rise(100)}
+        </motion.p>
+        <motion.h1
+          variants={fadeUp}
+          className="mt-4 font-display text-[2.6rem] font-medium leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl"
         >
           {profile.headline}
-        </h1>
-        <p className="animate-rise mt-6 max-w-xl text-lg leading-relaxed text-muted" style={rise(220)}>
+        </motion.h1>
+        <motion.p variants={fadeUp} className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
           {profile.intro}
-        </p>
+        </motion.p>
 
-        <div className="animate-rise mt-9 flex flex-wrap gap-3" style={rise(340)}>
-          <a
+        <motion.div variants={fadeUp} className="mt-9 flex flex-wrap gap-3">
+          <motion.a
             href="#projects"
-            className="rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-opacity hover:opacity-85"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.97 }}
+            className="rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper"
           >
             Lihat proyek
-          </a>
-          <a
+          </motion.a>
+          <motion.a
             href="#contact"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.97 }}
             className="rounded-full border border-line px-6 py-3 text-sm font-medium transition-colors hover:border-ink"
           >
             Hubungi saya
-          </a>
+          </motion.a>
           {profile.cv && (
-            <a
+            <motion.a
               href={`${import.meta.env.BASE_URL}${profile.cv}`}
               download
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
               className="rounded-full border border-line px-6 py-3 text-sm font-medium transition-colors hover:border-ink"
             >
               Unduh CV
-            </a>
+            </motion.a>
           )}
-        </div>
+        </motion.div>
 
-        <ul className="animate-rise mt-10 flex flex-wrap gap-x-6 gap-y-3" style={rise(440)}>
+        <motion.ul variants={fadeUp} className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
           {socials.map(({ label, href, Icon }) => (
             <li key={label}>
               <a
@@ -65,15 +70,28 @@ export default function Hero() {
               </a>
             </li>
           ))}
-        </ul>
-      </div>
+        </motion.ul>
+      </motion.div>
 
-      <figure className="animate-rise mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none" style={rise(260)}>
-        <div className="aspect-square overflow-hidden rounded-lg border border-line bg-[#0a0f1a]">
-          <ScanFigure />
-        </div>
+      <motion.figure
+        initial={{ opacity: 0, scale: 0.94 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.8, delay: 0.2, ease: [0.2, 0.7, 0.2, 1] }}
+        className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
+      >
+        <motion.div
+          whileHover={{ y: -6, scale: 1.02 }}
+          transition={{ type: "spring", stiffness: 220, damping: 20 }}
+          className="aspect-[4/5] overflow-hidden rounded-lg border border-line bg-[#0a0f1a] sm:aspect-square lg:aspect-[4/5]"
+        >
+          <img
+            src={`${import.meta.env.BASE_URL}${profile.photo}`}
+            alt={`Foto ${profile.name}`}
+            className="h-full w-full object-cover object-top"
+          />
+        </motion.div>
         <figcaption className="mt-3 font-display text-base italic text-muted">{profile.figureCaption}</figcaption>
-      </figure>
+      </motion.figure>
     </section>
   );
 }

@@ -13,8 +13,8 @@ export const profile = {
   github: "https://github.com/fahmirifaa",
   linkedin: "",
   cv: "cv-fahmi.pdf",
-  photo: "",
-  figureCaption: "Gambar 1. Ilustrasi peta aktivasi pada irisan citra medis (dekoratif).",
+  photo: "foto.jpg",
+  figureCaption: "Ahmad Fahmirifa Fahrurozi — Informatika, UIN Sultan Maulana Hasanuddin Banten.",
 };
 
 export const nav = [

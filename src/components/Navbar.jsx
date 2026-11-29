@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { profile, nav } from "../data";
 import { SunIcon, MoonIcon, MenuIcon, CloseIcon } from "./Icons";
 
@@ -45,17 +46,25 @@ export default function Navbar({ theme, onToggleTheme }) {
         </div>
       </nav>
 
-      {open && (
-        <ul id="mobile-menu" className="border-t border-line bg-paper px-5 py-2 md:hidden">
-          {nav.map((item) => (
-            <li key={item.href} className="border-b border-line last:border-0">
-              <a href={item.href} onClick={() => setOpen(false)} className="block py-3 text-base">
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            id="mobile-menu"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="overflow-hidden border-t border-line bg-paper px-5 py-2 md:hidden"
+          >
+            {nav.map((item) => (
+              <li key={item.href} className="border-b border-line last:border-0">
+                <a href={item.href} onClick={() => setOpen(false)} className="block py-3 text-base">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

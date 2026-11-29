@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { projects, categories } from "../data";
-import Section from "./Section";
+import Section, { fadeUp, stagger } from "./Section";
 
 export default function Projects() {
   const [active, setActive] = useState("all");
@@ -10,11 +11,12 @@ export default function Projects() {
     <Section id="projects" title="Proyek">
       <div role="group" aria-label="Filter proyek" className="mb-8 flex flex-wrap gap-2">
         {categories.map((c) => (
-          <button
+          <motion.button
             key={c.id}
             type="button"
             onClick={() => setActive(c.id)}
             aria-pressed={active === c.id}
+            whileTap={{ scale: 0.94 }}
             className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
               active === c.id
                 ? "border-ink bg-ink text-paper"
@@ -22,13 +24,18 @@ export default function Projects() {
             }`}
           >
             {c.label}
-          </button>
+          </motion.button>
         ))}
       </div>
 
-      <ul className="border-t border-line">
+      <motion.ul variants={stagger} className="border-t border-line">
         {visible.map((p) => (
-          <li key={p.title} className="group grid gap-4 border-b border-line py-7 md:grid-cols-5 md:gap-8">
+          <motion.li
+            key={p.title}
+            variants={fadeUp}
+            whileHover={{ x: 6 }}
+            className="group grid gap-4 border-b border-line py-7 md:grid-cols-5 md:gap-8"
+          >
             <div className="md:col-span-2">
               <h3 className="font-display text-2xl font-medium leading-snug transition-colors group-hover:text-brand">
                 {p.title}
@@ -60,9 +67,9 @@ export default function Projects() {
                 </div>
               )}
             </div>
-          </li>
+          </motion.li>
         ))}
-      </ul>
+      </motion.ul>
     </Section>
   );
 }
