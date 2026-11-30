@@ -8,7 +8,7 @@ export const fadeUp = {
 
 export const stagger = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.09 } },
+  show: { transition: { staggerChildren: 0.04 } },
 };
 
 // Pembungkus bagian: judul di kiri, isi di kanan (desktop); bertumpuk di mobile.

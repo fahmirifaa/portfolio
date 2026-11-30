@@ -71,15 +71,6 @@ export default function Projects() {
                   {p.title}
                 </h3>
                 <p className="mt-1 text-sm text-muted">{p.type}</p>
-              </div>
-
-              <div className="md:col-span-3">
-                <p className="leading-relaxed">{p.description}</p>
-                {p.result && (
-                  <p className="mt-3 rounded-lg border-l-2 border-brand bg-brand/5 px-3 py-2 text-sm leading-relaxed">
-                    <span className="font-semibold text-brand">Hasil: </span>{p.result}
-                  </p>
-                )}
                 <button
                   type="button"
                   onClick={() => setPreview(p)}
@@ -96,6 +87,15 @@ export default function Projects() {
                     Lihat bukti gambar ↗
                   </span>
                 </button>
+              </div>
+
+              <div className="md:col-span-3">
+                <p className="leading-relaxed">{p.description}</p>
+                {p.result && (
+                  <p className="mt-3 rounded-lg border-l-2 border-brand bg-brand/5 px-3 py-2 text-sm leading-relaxed">
+                    <span className="font-semibold text-brand">Hasil: </span>{p.result}
+                  </p>
+                )}
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {p.tags.map((t) => (
                     <li key={t} className="rounded-full border border-line px-3 py-1 text-xs text-muted">
