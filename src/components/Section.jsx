@@ -19,7 +19,7 @@ export default function Section({ id, title, children }) {
         variants={stagger}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: true, amount: "some" }}
         className="mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:py-24 lg:grid-cols-12 lg:gap-10"
       >
         <motion.h2
