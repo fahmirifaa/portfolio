@@ -56,17 +56,17 @@ export default function Projects() {
         variants={stagger}
         initial="hidden"
         animate="show"
-        className="space-y-4"
+        className="grid grid-cols-1 gap-6 md:grid-cols-2"
       >
           {visible.map((p) => (
             <motion.li
               key={p.slug}
               id={`project-${p.slug}`}
               variants={fadeUp}
-              whileHover={{ x: 6 }}
-              className="group grid gap-4 rounded-2xl border border-line bg-surface/45 p-5 backdrop-blur md:grid-cols-5 md:gap-8"
+              whileHover={{ y: -6 }}
+              className="group flex flex-col rounded-2xl border border-line bg-surface/45 p-5 backdrop-blur transition-all"
             >
-              <div className="md:col-span-2">
+              <div className="flex flex-1 flex-col">
                 <h3 className="font-display text-2xl font-medium leading-snug transition-colors group-hover:text-brand">
                   {p.title}
                 </h3>
@@ -81,7 +81,7 @@ export default function Projects() {
                     src={src(p.image)}
                     alt={p.imageAlt}
                     loading="lazy"
-                    className="h-40 w-full object-contain p-2 transition-transform duration-500 hover:scale-[1.03]"
+                    className="h-48 w-full object-contain p-2 transition-transform duration-500 hover:scale-[1.03]"
                   />
                   <span className="block border-t border-line px-3 py-2 text-left text-xs text-muted">
                     Lihat bukti gambar ↗
@@ -89,7 +89,7 @@ export default function Projects() {
                 </button>
               </div>
 
-              <div className="md:col-span-3">
+              <div className="mt-5 flex flex-1 flex-col">
                 <p className="leading-relaxed">{p.description}</p>
                 {p.result && (
                   <p className="mt-3 rounded-lg border-l-2 border-brand bg-brand/5 px-3 py-2 text-sm leading-relaxed">
