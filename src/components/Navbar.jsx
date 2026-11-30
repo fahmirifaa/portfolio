@@ -59,16 +59,17 @@ export default function Navbar({ theme, onThemeChange }) {
             <Palette size={16} />
             <span className="hidden sm:inline">{LABELS[theme]}</span>
           </motion.button>
-          <button
+          <motion.button
             type="button"
             onClick={() => setOpen((v) => !v)}
+            whileTap={{ scale: 0.92 }}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Tutup menu" : "Buka menu"}
-            className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink transition-colors hover:border-brand md:hidden"
+            className="relative z-10 grid h-11 w-11 select-none place-items-center rounded-full border border-line bg-surface/40 text-ink touch-manipulation transition-colors hover:border-brand md:hidden"
           >
-            {open ? <CloseIcon /> : <MenuIcon />}
-          </button>
+            <span className="pointer-events-none">{open ? <CloseIcon /> : <MenuIcon />}</span>
+          </motion.button>
         </div>
       </nav>
 
@@ -85,7 +86,7 @@ export default function Navbar({ theme, onThemeChange }) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-line bg-paper px-5 py-2 md:hidden"
+            className="relative z-10 overflow-hidden border-t border-line bg-paper px-5 py-2 md:hidden"
           >
             {nav.map((item) => (
               <li key={item.href} className="border-b border-line last:border-0">
