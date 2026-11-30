@@ -28,7 +28,7 @@ export const nav = [
 export const about = {
   paragraphs: [
     "Saya tertarik pada kecerdasan buatan, terutama deep learning untuk citra medis: klasifikasi tumor otak, kompresi mamografi MIAS, dan ultrasound BUSI.",
-    "Saya juga membangun aplikasi keamanan jaringan. PortGuard/CyberHunt berjalan sebagai desktop PySide6, CLI, dan Android Flutter untuk port scanning, audit TLS/HTTP, korelasi CVE, serta skor risiko A–F.",
+    "Saya juga membangun aplikasi keamanan jaringan. CyberHunt berjalan sebagai desktop PySide6, CLI, dan Android Flutter untuk port scanning, audit TLS/HTTP, korelasi CVE, serta skor risiko A–F.",
     "Kegiatan lain: mereplikasi paper, menulis laporan ilmiah, dan membangun pipeline Python untuk systematic literature review. Saat ini saya terbuka untuk kesempatan magang.",
   ],
   facts: [
