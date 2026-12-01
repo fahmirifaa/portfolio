@@ -31,35 +31,40 @@ export default function Journey() {
       <p className="mt-2 max-w-xl text-muted">
         Kredensial yang tercatat di profil LinkedIn, semester 2025&ndash;2026. Setiap foto sertifikat bisa dibuka.
       </p>
-      <ol className="mt-6 max-w-3xl divide-y divide-line border-y border-line">
+      <ol className="mt-6 max-w-3xl border-t border-line">
         {certifications.map((cert, i) => (
-          <li key={cert.name} className="grid gap-3 py-5 sm:grid-cols-[2.5rem_minmax(0,1fr)_auto] sm:gap-4">
-            <span className="font-mono text-xs text-muted" aria-hidden="true">
+          <li
+            key={cert.name}
+            className="grid gap-x-6 gap-y-2 border-b border-line py-5 sm:grid-cols-[2rem_minmax(0,1fr)_8.5rem] sm:items-start"
+          >
+            <span className="hidden font-mono text-xs leading-snug text-muted sm:block" aria-hidden="true">
               {String(i + 1).padStart(2, "0")}
             </span>
-            <div>
-              <p className="font-medium leading-snug">{cert.name}</p>
-              <p className="text-sm text-muted">{cert.issuer}</p>
-              <dl className="mt-2 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-muted">
-                <div>
-                  <dt className="inline">Terbit </dt>
-                  <dd className="inline text-ink">{cert.issued}</dd>
-                </div>
+            <div className="min-w-0">
+              <p className="font-medium leading-snug">
+                <span className="mr-2 font-mono text-xs font-normal text-muted sm:hidden" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {cert.name}
+              </p>
+              <p className="mt-0.5 text-sm text-muted">{cert.issuer}</p>
+              <p className="mt-2 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-xs text-muted">
+                <span>
+                  Terbit <span className="text-ink">{cert.issued}</span>
+                </span>
                 {cert.expires && (
-                  <div>
-                    <dt className="inline">Kedaluwarsa </dt>
-                    <dd className="inline text-ink">{cert.expires}</dd>
-                  </div>
+                  <span>
+                    Kedaluwarsa <span className="text-ink">{cert.expires}</span>
+                  </span>
                 )}
                 {cert.credentialId && (
-                  <div>
-                    <dt className="inline">ID </dt>
-                    <dd className="inline break-all text-ink">{cert.credentialId}</dd>
-                  </div>
+                  <span className="break-all">
+                    ID <span className="font-mono text-ink">{cert.credentialId}</span>
+                  </span>
                 )}
-              </dl>
+              </p>
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm sm:flex-col sm:items-end sm:gap-1">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm sm:flex-col sm:items-end sm:gap-1.5">
               <button
                 type="button"
                 onClick={() => setPhoto(cert)}
