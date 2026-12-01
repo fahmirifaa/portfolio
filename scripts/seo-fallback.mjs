@@ -46,10 +46,45 @@ if (!html.includes('<div id="root"></div>')) throw new Error("Root div tidak dit
 await writeFile(htmlPath, html.replace('<div id="root"></div>', `<div id="root">${fallback}</div>`));
 
 const today = new Date().toISOString().slice(0, 10);
+
+// Generate sitemap with all projects + root + about + skills + contact
+const projectUrls = projects
+  .map(
+    (p) => `  <url>\n    <loc>${site}/#project-${p.slug}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`,
+  )
+  .join("\n");
+
+const otherUrls = `
+  <url>
+    <loc>${site}/</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>${site}/#about</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>${site}/#skills</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${site}/#contact</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>`;
+
 await writeFile(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 await writeFile(
   path.join(dist, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${site}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${projectUrls}${otherUrls}\n</urlset>\n`,
 );
 
 console.log(`SEO fallback: ${projects.length} proyek, ${timeline.length} riwayat — ${today}`);
+console.log("Sitemap generated with", projects.length, "project URLs + 4 other pages");

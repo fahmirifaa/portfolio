@@ -7,6 +7,8 @@
 :root {
   --paper: #f5f7fa;
   --surface: #ffffff;
+  --surface-subtle: #f9fafb;
+  --surface-dim: #f3f4f6;
   --ink: #111827;
   --muted: #4b5565;
   --line: #d8dde6;
@@ -15,6 +17,7 @@
 .dark {
   --paper: #0b0d14;
   --surface: #11141c;
+  --surface-subtle: #1a1d24;
   --ink: #eef0f5;
   --muted: #a3a9b8;
   --line: #242a37;
@@ -23,6 +26,7 @@
 .forest {
   --paper: #0d1210;
   --surface: #131a17;
+  --surface-subtle: #171c23;
   --ink: #e7f0ea;
   --muted: #9aa99f;
   --line: #26332d;
@@ -31,6 +35,7 @@
 .sunset {
   --paper: #14100f;
   --surface: #1c1615;
+  --surface-subtle: #211a1f;
   --ink: #f5ebe6;
   --muted: #b8a49b;
   --line: #332724;
@@ -39,6 +44,7 @@
 .navy {
   --paper: #0d1020;
   --surface: #1a2336;
+  --surface-subtle: #1f2633;
   --ink: #e8edf5;
   --muted: #5a7088;
   --line: #4a6b94;
