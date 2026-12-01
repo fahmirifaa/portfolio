@@ -38,7 +38,7 @@ const fallback = `
         .join("\n      ")}
       <h2>Sertifikat</h2>
       ${certifications
-        .map((c) => `<article><h3>${esc(c.name)}</h3><p>${esc(c.issuer)} - ${esc(c.year)}</p></article>`)
+        .map((c) => `<article><h3>${esc(c.name)}</h3><p>${esc(c.issuer)} - ${esc(c.issued)}${c.credentialId ? ` - ID ${esc(c.credentialId)}` : ""}</p></article>`)
         .join("\n      ")}
       <h2>Kontak</h2>
       <p>Email: <a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a></p>
