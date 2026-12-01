@@ -85,6 +85,19 @@
    ============================================================ */
 #root { position: relative; z-index: 1; }
 
+/* Fallback SEO: tetap di DOM untuk crawler, tersembunyi visual */
+#seo-fallback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .aurora {
   position: fixed;
   inset: 0;
