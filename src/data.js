@@ -61,7 +61,7 @@ export const skillGroups = [
   {
     title: "Riset & pendukung",
     items: ["Pipeline SLR & diagram PRISMA", "Penulisan ilmiah", "Git & GitHub", "Microsoft Word & Excel"],
-    proof: [{ label: "Diagram PRISMA", slug: "slr", image: "project-slr.svg" }],
+    proof: [{ label: "Diagram PRISMA SLR", slug: "slr", image: "project-slr.png" }],
   },
 ];
 
@@ -178,12 +178,12 @@ export const projects = [
     title: "Replikasi deteksi fraud unsupervised",
     type: "Replikasi paper",
     category: "ml",
-    image: "project-fraud.svg",
-    imageAlt: "Ringkasan lima notebook replikasi fraud IEEE-CIS dengan ART",
+    image: "project-fraud.png",
+    imageAlt: "Slide hasil replikasi fraud detection IEEE-CIS",
     description:
       "Replikasi jurnal deteksi fraud IEEE-CIS dengan pendekatan unsupervised dan adversarial robustness toolkit (ART) melalui lima notebook bertahap.",
     tags: ["IEEE-CIS", "ART", "Unsupervised", "Kaggle"],
-    result: "5 notebook bertahap. Bukti hasil berupa Presentasi_Replikasi_Fraud_Unsupervised.pptx dan dua draft jurnal; output notebook tidak tersimpan.",
+    result: "5 notebook bertahap. Bukti hasil diambil dari Presentasi_Replikasi_Fraud_Unsupervised.pptx; output notebook tidak tersimpan.",
     github: "",
     demo: "",
   },
@@ -192,8 +192,8 @@ export const projects = [
     title: "Eksperimen AI lintas domain",
     type: "Notebook eksperimen",
     category: "ml",
-    image: "project-ai-lab.svg",
-    imageAlt: "Ringkasan eksperimen AI: TF-IDF, YAMNet, retinal OCT, Kvasir, dan pneumothorax",
+    image: "project-ai-lab.png",
+    imageAlt: "Output visualisasi notebook retinal OCT dari koleksi eksperimen AI",
     description:
       "Kumpulan notebook TF-IDF teks, YAMNet audio, MobileNetV2, retinal OCT, Kvasir-SEG, dan pneumothorax. Sebagian tereksekusi, sebagian masih percobaan.",
     tags: ["TF-IDF", "YAMNet", "MobileNetV2", "Kvasir"],
@@ -206,8 +206,8 @@ export const projects = [
     title: "Pipeline systematic literature review",
     type: "Tugas Metode Penelitian",
     category: "research",
-    image: "project-slr.svg",
-    imageAlt: "Diagram alur PRISMA untuk pipeline systematic literature review",
+    image: "project-slr.png",
+    imageAlt: "Diagram PRISMA dari dokumen SLR deep learning klasifikasi citra medis",
     description:
       "Skrip Python untuk pengambilan literatur, screening, ekstraksi data, dan diagram PRISMA. 132 record disaring menjadi 21 studi yang dimasukkan, dengan 95 baris ekstraksi data, lalu disusun menjadi draf SLR.",
     tags: ["Python", "SLR", "PRISMA"],
@@ -220,8 +220,8 @@ export const projects = [
     title: "Literature mapping & makalah replikasi",
     type: "Dokumen riset",
     category: "research",
-    image: "project-litmap.svg",
-    imageAlt: "Ringkasan tiga dokumen literature mapping dan makalah replikasi",
+    image: "project-litmap.png",
+    imageAlt: "Gambar dari dokumen Literature Mapping Optimasi Hyperparameter EfficientNetB0",
     description:
       "Dokumen pemetaan literatur untuk optimasi hyperparameter EfficientNetB0, studi replikasi, dan review jurnal terkait kecerdasan buatan.",
     tags: ["Literature mapping", "EfficientNetB0", "Penulisan ilmiah"],
@@ -248,8 +248,8 @@ export const projects = [
     title: "Flutter App Wisata",
     type: "Aplikasi mobile",
     category: "apps",
-    image: "project-wisata.svg",
-    imageAlt: "Ringkasan aplikasi wisata Flutter dengan aset foto destinasi Bandung",
+    image: "project-wisata.jpg",
+    imageAlt: "Foto aset destinasi Kawah Putih dari proyek Flutter App Wisata",
     description:
       "Aplikasi katalog wisata dengan aset foto destinasi seperti Ranca Upas, Jalan Asia Afrika, Bosscha, Kawah Putih, Museum Geologi, dan floating market.",
     tags: ["Flutter", "Dart", "UI", "Aset wisata"],
@@ -302,5 +302,25 @@ export const timeline = [
     title: "Anggota Departemen Pemberdayaan Aparatur Organisasi, HMPS Informatika",
     period: "2026",
     description: "Terus terlibat dalam kegiatan organisasi dan pengembangan anggota.",
+  },
+];
+
+export const certifications = [
+  {
+    name: "Intelligent by Design: Build an AI Agent",
+    issuer: "IBM",
+    year: "2026",
+    url: "https://skills.yourlearning.ibm.com/certificate/share/d98cabe164ewogICJsZWFybmVyQ05VTSIgOiAiODQyMjkyMVJFRyIsCiAgIm9iamVjdElkIiA6ICJBTE0tQ09VUlNFXzM5NDYzNTkiLAogICJvYmplY3RUeXBlIiA6ICJBQ1RJVklUWSIKfQ854f6e4a3d-10",
+  },
+  { name: "Introduction to Large Language Model", issuer: "IBM", year: "2026", url: "" },
+  { name: "Lab: Troubleshoot Your Code Using IBM Bob", issuer: "IBM", year: "2026", url: "" },
+  { name: "Memulai Pemrograman Dengan Java", issuer: "Dicoding Indonesia", year: "2026", url: "" },
+  { name: "Belajar Prinsip Pemrograman SOLID", issuer: "Dicoding Indonesia", year: "2026", url: "" },
+  { name: "Pemrograman Dart Dasar", issuer: "ID-Networkers (IDN.ID)", year: "2026", url: "" },
+  {
+    name: "Webinar: Pengembangan dan Pemanfaatan Repository Ilmiah",
+    issuer: "Politeknik ATI Makassar",
+    year: "2025",
+    url: "",
   },
 ];

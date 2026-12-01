@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { profile, about, skillGroups, projects, timeline } from "../src/data.js";
+import { profile, about, skillGroups, projects, timeline, certifications } from "../src/data.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -35,6 +35,10 @@ const fallback = `
       <h2>Riwayat</h2>
       ${timeline
         .map((t) => `<article><h3>${esc(t.title)}</h3><p>${esc(t.period)}</p><p>${esc(t.description)}</p></article>`)
+        .join("\n      ")}
+      <h2>Sertifikat</h2>
+      ${certifications
+        .map((c) => `<article><h3>${esc(c.name)}</h3><p>${esc(c.issuer)} - ${esc(c.year)}</p></article>`)
         .join("\n      ")}
       <h2>Kontak</h2>
       <p>Email: <a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a></p>
