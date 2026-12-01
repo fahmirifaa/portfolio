@@ -5,49 +5,49 @@
    TEMA: ganti kelas di <html> untuk mengubah seluruh website
    ============================================================ */
 :root {
-  --paper: #f5f7fa;
+  --paper: #F2F2ED;
   --surface: #ffffff;
-  --surface-subtle: #f9fafb;
+  --surface-subtle: #F2F2ED;
   --surface-dim: #f3f4f6;
-  --ink: #111827;
-  --muted: #4b5565;
-  --line: #d8dde6;
-  --brand: #c2410c;
+  --ink: #464B71;
+  --muted: #6B7A8C;
+  --line: #7CD5C7;
+  --brand: #118AB2;
 }
 .dark {
-  --paper: #0b0d14;
-  --surface: #11141c;
-  --surface-subtle: #1a1d24;
-  --ink: #eef0f5;
-  --muted: #a3a9b8;
-  --line: #242a37;
-  --brand: #ff8a5d;
+  --paper: #0d1117;
+  --surface: #121520;
+  --surface-subtle: #1a1d28;
+  --ink: #c5d6e7;
+  --muted: #6b7a8c;
+  --line: #7cd5c7;
+  --brand: #5a9bd5;
 }
 .forest {
-  --paper: #0d1210;
-  --surface: #131a17;
-  --surface-subtle: #171c23;
-  --ink: #e7f0ea;
-  --muted: #9aa99f;
-  --line: #26332d;
-  --brand: #4cc38a;
+  --paper: #0f1511;
+  --surface: #141c15;
+  --surface-subtle: #1a221c;
+  --ink: #c0d8c8;
+  --muted: #6b7a8c;
+  --line: #7cd5c7;
+  --brand: #5aa999;
 }
 .sunset {
-  --paper: #14100f;
-  --surface: #1c1615;
-  --surface-subtle: #211a1f;
-  --ink: #f5ebe6;
-  --muted: #b8a49b;
-  --line: #332724;
-  --brand: #ff8a5b;
+  --paper: #2a1820;
+  --surface: #2f1d28;
+  --surface-subtle: #3a2530;
+  --ink: #e8c8d0;
+  --muted: #6b7a8c;
+  --line: #7cd5c7;
+  --brand: #a76bd0;
 }
 .navy {
   --paper: #0d1020;
   --surface: #1a2336;
   --surface-subtle: #1f2633;
-  --ink: #e8edf5;
-  --muted: #5a7088;
-  --line: #4a6b94;
+  --ink: #c5d6e7;
+  --muted: #6b7a8c;
+  --line: #7cd5c7;
   --brand: #5a9bd5;
 }
 
