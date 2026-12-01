@@ -25,7 +25,18 @@ export default function Hero() {
           variants={fadeUp}
           className="mt-3 font-display text-[2.6rem] font-medium leading-[1.06] tracking-tight text-ink sm:text-6xl lg:text-7xl"
         >
-          {profile.headline}
+          {profile.headline.split(" ").map((word, i) => (
+            <span key={`${word}-${i}`} className="mr-[0.22em] inline-block overflow-hidden align-bottom last:mr-0">
+              <motion.span
+                initial={{ y: "110%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.55, delay: 0.12 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-block"
+              >
+                {word}
+              </motion.span>
+            </span>
+          ))}
         </motion.h1>
         <motion.p variants={fadeUp} className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
           {profile.intro}
@@ -76,9 +87,9 @@ export default function Hero() {
       </motion.div>
 
       <motion.figure
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+        animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+        transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
         className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
       >
         <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line bg-surface sm:aspect-square lg:aspect-[4/5]">
