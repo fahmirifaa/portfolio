@@ -20,7 +20,7 @@ export default function Navbar({ theme, onThemeChange }) {
           className="flex items-center gap-2.5"
           aria-label={`${profile.name}, ke beranda`}
         >
-          <span className="grid h-8 w-8 place-items-center rounded-full border border-brand/60 p-[2px]">
+          <span className="flex h-8 w-8 shrink-0 overflow-hidden rounded-full border border-brand/60 p-[2px]">
             <img
               src={`${import.meta.env.BASE_URL}${profile.photo}`}
               alt=""
