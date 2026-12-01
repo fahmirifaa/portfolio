@@ -5,64 +5,48 @@
    TEMA: ganti kelas di <html> untuk mengubah seluruh website
    ============================================================ */
 :root {
-  --paper: #f2f5f9;
+  --paper: #f5f7fa;
   --surface: #ffffff;
-  --ink: #0f1a2e;
-  --muted: #56637a;
-  --line: #d5dce7;
-  --brand: #d93a14;
-  --glow: rgba(217, 58, 20, 0.18);
+  --ink: #111827;
+  --muted: #4b5565;
+  --line: #d8dde6;
+  --brand: #c2410c;
 }
 .dark {
-  --paper: #0d1524;
-  --surface: #142036;
-  --ink: #e8edf5;
-  --muted: #9aa8bf;
-  --line: #25344e;
-  --brand: #ff7a52;
-  --glow: rgba(255, 122, 82, 0.16);
+  --paper: #0b0d14;
+  --surface: #11141c;
+  --ink: #eef0f5;
+  --muted: #a3a9b8;
+  --line: #242a37;
+  --brand: #ff8a5d;
 }
 .forest {
-  --paper: #0a1512;
-  --surface: #11241f;
-  --ink: #e7f5ee;
-  --muted: #9db9ad;
-  --line: #25443a;
-  --brand: #42d392;
-  --glow: rgba(66, 211, 146, 0.16);
+  --paper: #0d1210;
+  --surface: #131a17;
+  --ink: #e7f0ea;
+  --muted: #9aa99f;
+  --line: #26332d;
+  --brand: #4cc38a;
 }
 .sunset {
-  --paper: #1a1015;
-  --surface: #2a1820;
-  --ink: #fff1e8;
-  --muted: #d1a8b5;
-  --line: #4a2b38;
+  --paper: #14100f;
+  --surface: #1c1615;
+  --ink: #f5ebe6;
+  --muted: #b8a49b;
+  --line: #332724;
   --brand: #ff8a5b;
-  --glow: rgba(255, 138, 91, 0.2);
 }
 
 @theme inline {
-  --font-display: "Newsreader", Georgia, serif;
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-brand: var(--brand);
-}
-
-@theme {
-  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  --animate-breathe: breathe 7s ease-in-out infinite;
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes breathe {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.08); }
-  }
 }
 
 @layer base {
@@ -89,34 +73,16 @@
 
 .aurora {
   position: fixed;
-  inset: -25%;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.7;
-  filter: blur(90px);
-  background:
-    radial-gradient(circle at 18% 22%, var(--glow), transparent 42%),
-    radial-gradient(circle at 82% 30%, var(--glow), transparent 38%),
-    radial-gradient(circle at 50% 85%, var(--glow), transparent 45%);
-  animation: aurora 20s ease-in-out infinite alternate;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 72%);
 }
-@keyframes aurora {
-  from { transform: translate3d(-3%, -2%, 0) scale(1); }
-  to   { transform: translate3d(3%, 4%, 0) scale(1.12); }
-}
-
-.marquee {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-.marquee__track {
-  display: flex;
-  width: max-content;
-  animation: marquee 32s linear infinite;
-}
-.marquee:hover .marquee__track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

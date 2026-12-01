@@ -17,11 +17,10 @@ export default function Navbar({ theme, onThemeChange }) {
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5" aria-label="Navigasi utama">
         <motion.a
           href="#home"
-          whileHover={{ scale: 1.06 }}
           className="flex items-center gap-2.5"
           aria-label={`${profile.name}, ke beranda`}
         >
-          <span className="relative grid h-8 w-8 place-items-center rounded-full bg-gradient-to-tr from-brand via-brand/60 to-transparent p-[1.5px] shadow-lg shadow-brand/20">
+          <span className="grid h-8 w-8 place-items-center rounded-full border border-brand/60 p-[2px]">
             <img
               src={`${import.meta.env.BASE_URL}${profile.photo}`}
               alt=""
@@ -52,21 +51,21 @@ export default function Navbar({ theme, onThemeChange }) {
           <motion.button
             type="button"
             onClick={nextTheme}
-            whileTap={{ scale: 0.92 }}
+            whileTap={{ scale: 0.98 }}
             aria-label={`Ganti tema, sekarang ${LABELS[theme]}`}
-            className="inline-flex h-10 items-center gap-2 rounded-full border border-line px-3 text-xs font-medium text-ink transition-colors hover:border-brand hover:text-brand"
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-line px-3 text-xs font-medium text-ink transition-colors hover:border-brand hover:text-brand"
           >
-            <Palette size={16} />
+            <Palette size={18} />
             <span className="hidden sm:inline">{LABELS[theme]}</span>
           </motion.button>
           <motion.button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            whileTap={{ scale: 0.92 }}
+            whileTap={{ scale: 0.98 }}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Tutup menu" : "Buka menu"}
-            className="relative z-10 grid h-11 w-11 select-none place-items-center rounded-full border border-line bg-surface/40 text-ink touch-manipulation transition-colors hover:border-brand md:hidden"
+            className="relative z-10 grid h-11 w-11 select-none place-items-center rounded-lg border border-line text-ink touch-manipulation transition-colors hover:border-brand md:hidden"
           >
             <span className="pointer-events-none">{open ? <CloseIcon /> : <MenuIcon />}</span>
           </motion.button>

@@ -39,8 +39,8 @@ export default function Projects() {
             type="button"
             onClick={() => setActive(c.id)}
             aria-pressed={active === c.id}
-            whileTap={{ scale: 0.94 }}
-            className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+            whileTap={{ scale: 0.98 }}
+            className={`rounded-lg border px-4 py-1.5 text-sm transition-colors ${
               active === c.id
                 ? "border-brand bg-brand text-paper"
                 : "border-line text-muted hover:border-brand hover:text-brand"
@@ -63,8 +63,7 @@ export default function Projects() {
               key={p.slug}
               id={`project-${p.slug}`}
               variants={fadeUp}
-              whileHover={{ y: -6 }}
-              className="group flex flex-col rounded-2xl border border-line bg-surface/45 p-5 backdrop-blur transition-all"
+              className="group flex flex-col rounded-xl border border-line bg-surface/50 p-5"
             >
               <div className="flex flex-1 flex-col">
                 <h3 className="font-display text-2xl font-medium leading-snug transition-colors group-hover:text-brand">
@@ -74,17 +73,17 @@ export default function Projects() {
                 <button
                   type="button"
                   onClick={() => setPreview(p)}
-                  className="mt-4 block w-full overflow-hidden rounded-lg border border-line bg-black/10"
+                  className="mt-4 block w-full overflow-hidden rounded-lg border border-line bg-black/10 transition-colors hover:border-brand"
                   aria-label={`Lihat bukti ${p.title}`}
                 >
                   <img
                     src={src(p.image)}
                     alt={p.imageAlt}
                     loading="lazy"
-                    className="h-48 w-full object-contain p-2 transition-transform duration-500 hover:scale-[1.03]"
+                    className="h-48 w-full object-contain p-2"
                   />
-                  <span className="block border-t border-line px-3 py-2 text-left text-xs text-muted">
-                    Lihat bukti gambar ↗
+                  <span className="block border-t border-line px-3 py-2 text-left font-mono text-xs text-muted">
+                    Lihat bukti
                   </span>
                 </button>
               </div>
@@ -92,13 +91,13 @@ export default function Projects() {
               <div className="mt-5 flex flex-1 flex-col">
                 <p className="leading-relaxed">{p.description}</p>
                 {p.result && (
-                  <p className="mt-3 rounded-lg border-l-2 border-brand bg-brand/5 px-3 py-2 text-sm leading-relaxed">
+                  <p className="mt-3 rounded-lg border-l-2 border-brand bg-surface px-3 py-2 text-sm leading-relaxed">
                     <span className="font-semibold text-brand">Hasil: </span>{p.result}
                   </p>
                 )}
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {p.tags.map((t) => (
-                    <li key={t} className="rounded-full border border-line px-3 py-1 text-xs text-muted">
+                    <li key={t} className="rounded-md border border-line px-2 py-1 font-mono text-xs text-muted">
                       {t}
                     </li>
                   ))}
@@ -143,7 +142,7 @@ export default function Projects() {
                 <button
                   type="button"
                   onClick={() => setPreview(null)}
-                  className="rounded-full border border-line px-3 py-1 text-xs text-muted hover:border-brand hover:text-brand"
+                  className="rounded-md border border-line px-3 py-1 text-xs text-muted transition-colors hover:border-brand hover:text-brand"
                 >
                   Tutup
                 </button>

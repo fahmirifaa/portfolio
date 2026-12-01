@@ -10,8 +10,7 @@ export default function Skills() {
           <motion.div
             key={g.title}
             variants={fadeUp}
-            whileHover={{ y: -4 }}
-            className="border-t border-ink pt-4"
+            className="border-t border-line pt-4"
           >
             <h3 className="font-display text-xl font-medium">{g.title}</h3>
             <ul className="mt-4 space-y-2 text-muted">
@@ -21,7 +20,7 @@ export default function Skills() {
             </ul>
             {g.proof?.length > 0 && (
               <div className="mt-5 border-t border-line pt-3">
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-brand">Bukti</p>
+                <p className="font-mono text-xs text-muted">Bukti</p>
                 <ul className="mt-2 flex flex-wrap gap-3">
                   {g.proof.map((p) => (
                     <li key={p.slug}>
@@ -35,8 +34,8 @@ export default function Skills() {
                           loading="lazy"
                           className="h-16 w-full object-contain p-1"
                         />
-                        <span className="block truncate px-2 py-1 text-[10px] text-muted group-hover:text-brand">
-                          {p.label} ↗
+                        <span className="block truncate px-2 py-1 text-xs text-muted group-hover:text-brand">
+                          {p.label}
                         </span>
                       </a>
                     </li>
