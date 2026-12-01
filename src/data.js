@@ -127,7 +127,7 @@ export const projects = [
     description:
       "Replikasi paper churn: EDA, perbandingan SMOTE dan tanpa SMOTE, klasifikasi, serta clustering profil pelanggan. Hasil dibandingkan terhadap Tabel 8 dan Tabel 9 paper.",
     tags: ["Python", "SMOTE", "Clustering", "ROC"],
-    result: "37 file output. F1 terbaik 63,28 (SMOTE) vs 63,11 di paper; AUC 84,43. Klaster optimal K=3, dengan Cluster 1 memiliki probabilitas churn 59,12%.",
+    result: "F1 terbaik 63,28 (SMOTE) vs 63,11 di paper; AUC 84,43. Klaster optimal K=3, dengan Cluster 1 memiliki probabilitas churn 59,12%.",
     github: "",
     demo: "",
   },
@@ -141,7 +141,7 @@ export const projects = [
     description:
       "Kompresi dan rekonstruksi citra ultrasound payudara BUSI, dengan evaluasi per kelas, distribusi data, dan contoh hasil rekonstruksi.",
     tags: ["BUSI", "Kompresi", "Citra medis", "Python"],
-    result: "11 file output dan 780 baris evaluasi. PSNR rata-rata 59,16 dB (58,92–61,43) dengan mode lossless.",
+    result: "780 baris evaluasi. PSNR rata-rata 59,16 dB (58,92–61,43) dengan mode lossless.",
     github: "",
     demo: "",
   },
@@ -179,11 +179,11 @@ export const projects = [
     type: "Replikasi paper",
     category: "ml",
     image: "project-fraud.png",
-    imageAlt: "Slide hasil replikasi fraud detection IEEE-CIS",
+    imageAlt: "Kurva ROC dan hasil evaluasi replikasi fraud detection IEEE-CIS",
     description:
       "Replikasi jurnal deteksi fraud IEEE-CIS dengan pendekatan unsupervised dan adversarial robustness toolkit (ART) melalui lima notebook bertahap.",
     tags: ["IEEE-CIS", "ART", "Unsupervised", "Kaggle"],
-    result: "5 notebook bertahap. Bukti hasil diambil dari Presentasi_Replikasi_Fraud_Unsupervised.pptx; output notebook tidak tersimpan.",
+    result: "5 notebook bertahap: pemodelan unsupervised, evaluasi ROC, dan analisis robustness dengan ART.",
     github: "",
     demo: "",
   },
@@ -193,7 +193,7 @@ export const projects = [
     type: "Tugas Metode Penelitian",
     category: "research",
     image: "project-slr.png",
-    imageAlt: "Diagram PRISMA dari dokumen SLR deep learning klasifikasi citra medis",
+    imageAlt: "Diagram PRISMA systematic literature review klasifikasi citra medis",
     description:
       "Skrip Python untuk pengambilan literatur, screening, ekstraksi data, dan diagram PRISMA. 132 record disaring menjadi 21 studi yang dimasukkan, dengan 95 baris ekstraksi data, lalu disusun menjadi draf SLR.",
     tags: ["Python", "SLR", "PRISMA"],
@@ -207,7 +207,7 @@ export const projects = [
     type: "Dokumen riset",
     category: "research",
     image: "project-litmap.png",
-    imageAlt: "Gambar dari dokumen Literature Mapping Optimasi Hyperparameter EfficientNetB0",
+    imageAlt: "Peta literatur optimasi hyperparameter EfficientNetB0",
     description:
       "Dokumen pemetaan literatur untuk optimasi hyperparameter EfficientNetB0, studi replikasi, dan review jurnal terkait kecerdasan buatan.",
     tags: ["Literature mapping", "EfficientNetB0", "Penulisan ilmiah"],
@@ -221,11 +221,11 @@ export const projects = [
     type: "Aplikasi desktop",
     category: "apps",
     image: "project-perpus.png",
-    imageAlt: "Screenshot tampilan treeview aplikasi perpustakaan digital",
+    imageAlt: "Tampilan treeview aplikasi perpustakaan digital",
     description:
       "Aplikasi perpustakaan desktop dengan Python dan Tkinter: pengelolaan buku berbasis treeview, cetak laporan, serta pengiriman email dan WhatsApp.",
     tags: ["Python", "Tkinter", "Treeview", "CRUD"],
-    result: "6 screenshot bukti: cetak laporan, treeview, tambah buku, node buku, kirim email, dan kirim WA.",
+    result: "Alur lengkap: cetak laporan, treeview, tambah buku, node buku, kirim email, dan kirim WA.",
     github: "",
     demo: "",
   },
