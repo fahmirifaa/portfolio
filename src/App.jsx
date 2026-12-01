@@ -11,7 +11,7 @@ import Journey from "./components/Journey";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
-const THEMES = ["light", "dark", "forest", "sunset"];
+const THEMES = ["light", "dark", "forest", "sunset", "navy"];
 
 export default function App() {
   const [theme, setTheme] = useState(() => {

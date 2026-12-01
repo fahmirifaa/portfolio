@@ -36,6 +36,14 @@
   --line: #332724;
   --brand: #ff8a5b;
 }
+.navy {
+  --paper: #0d1020;
+  --surface: #1a2336;
+  --ink: #e8edf5;
+  --muted: #5a7088;
+  --line: #4a6b94;
+  --brand: #5a9bd5;
+}
 
 @theme inline {
   --font-display: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;

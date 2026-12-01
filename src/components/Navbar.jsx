@@ -4,8 +4,8 @@ import { Palette } from "lucide-react";
 import { profile, nav } from "../data";
 import { MenuIcon, CloseIcon } from "./Icons";
 
-const THEMES = ["light", "dark", "forest", "sunset"];
-const LABELS = { light: "Terang", dark: "Malam", forest: "Hutan", sunset: "Senja" };
+const THEMES = ["light", "dark", "forest", "sunset", "navy"];
+const LABELS = { light: "Terang", dark: "Malam", forest: "Hutan", sunset: "Senja", navy: "Navy" };
 
 export default function Navbar({ theme, onThemeChange }) {
   const [open, setOpen] = useState(false);
