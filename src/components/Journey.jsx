@@ -31,57 +31,66 @@ export default function Journey() {
       <p className="mt-2 max-w-xl text-muted">
         Kredensial yang tercatat di profil LinkedIn, semester 2025&ndash;2026. Setiap foto sertifikat bisa dibuka.
       </p>
-      <ol className="mt-6 max-w-3xl border-t border-line">
+      <ol className="mt-8 grid max-w-5xl gap-x-8 gap-y-2 sm:grid-cols-2">
         {certifications.map((cert, i) => (
-          <li
-            key={cert.name}
-            className="grid gap-x-6 gap-y-2 border-b border-line py-5 sm:grid-cols-[2rem_minmax(0,1fr)_8.5rem] sm:items-start"
-          >
-            <span className="hidden font-mono text-xs leading-snug text-muted sm:block" aria-hidden="true">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <div className="min-w-0">
-              <p className="font-medium leading-snug">
-                <span className="mr-2 font-mono text-xs font-normal text-muted sm:hidden" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                {cert.name}
-              </p>
-              <p className="mt-0.5 text-sm text-muted">{cert.issuer}</p>
-              <p className="mt-2 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-xs text-muted">
-                <span>
-                  Terbit <span className="text-ink">{cert.issued}</span>
-                </span>
-                {cert.expires && (
+          <li key={cert.name} className="border-t border-line py-5">
+            <button
+              type="button"
+              onClick={() => setPhoto(cert)}
+              aria-label={`Lihat foto sertifikat ${cert.name}`}
+              className="group block w-full overflow-hidden rounded-lg border border-line"
+            >
+              <img
+                src={src(cert.image)}
+                alt={`Sertifikat ${cert.name} atas nama Ahmad Fahmirifa Fahrurozi`}
+                loading="lazy"
+                width="1200"
+                height="849"
+                className="aspect-[1200/849] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </button>
+            <div className="mt-3 flex gap-3">
+              <span className="font-mono text-xs leading-5 text-muted" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="min-w-0">
+                <p className="font-medium leading-snug">{cert.name}</p>
+                <p className="mt-0.5 text-sm text-muted">{cert.issuer}</p>
+                <p className="mt-1.5 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs text-muted">
                   <span>
-                    Kedaluwarsa <span className="text-ink">{cert.expires}</span>
+                    Terbit <span className="text-ink">{cert.issued}</span>
                   </span>
-                )}
-                {cert.credentialId && (
-                  <span className="break-all">
-                    ID <span className="font-mono text-ink">{cert.credentialId}</span>
-                  </span>
-                )}
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm sm:flex-col sm:items-end sm:gap-1.5">
-              <button
-                type="button"
-                onClick={() => setPhoto(cert)}
-                className="underline decoration-brand/40 underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
-              >
-                Lihat foto sertifikat
-              </button>
-              {cert.url && (
-                <a
-                  href={cert.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-muted underline underline-offset-4 transition-colors hover:text-brand"
-                >
-                  Verifikasi
-                </a>
-              )}
+                  {cert.expires && (
+                    <span>
+                      Kedaluwarsa <span className="text-ink">{cert.expires}</span>
+                    </span>
+                  )}
+                  {cert.credentialId && (
+                    <span className="break-all">
+                      ID <span className="font-mono text-ink">{cert.credentialId}</span>
+                    </span>
+                  )}
+                </p>
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                  <button
+                    type="button"
+                    onClick={() => setPhoto(cert)}
+                    className="underline decoration-brand/40 underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
+                  >
+                    Lihat foto sertifikat
+                  </button>
+                  {cert.url && (
+                    <a
+                      href={cert.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-muted underline underline-offset-4 transition-colors hover:text-brand"
+                    >
+                      Verifikasi
+                    </a>
+                  )}
+                </div>
+              </div>
             </div>
           </li>
         ))}
