@@ -6,7 +6,7 @@ export default function Contact() {
   return (
     <Section id="contact" title="Kontak">
       <p className="max-w-2xl font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
-        Ingin berkolaborasi di riset atau punya pertanyaan tentang proyek saya? Kirim email.
+        Terbuka untuk magang, kolaborasi riset, dan diskusi teknis.
       </p>
       <a
         href={`mailto:${profile.email}`}

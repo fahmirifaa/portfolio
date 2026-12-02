@@ -31,7 +31,7 @@ export default function Section({ id, title, children }) {
           <motion.span
             variants={draw}
             aria-hidden="true"
-            className="mb-5 block h-px w-10 origin-left bg-brand"
+            className="mb-5 block h-px w-10 origin-left bg-accent"
           />
           <h2 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">{title}</h2>
         </motion.div>

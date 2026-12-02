@@ -14,7 +14,7 @@ export default function Navbar({ theme, onThemeChange }) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/80 backdrop-blur-xl">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5" aria-label="Navigasi utama">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6" aria-label="Navigasi utama">
         <motion.a
           href="#home"
           className="flex items-center gap-2.5"

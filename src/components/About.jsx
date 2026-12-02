@@ -1,4 +1,4 @@
-import { about, profile } from "../data";
+import { about } from "../data";
 import Section from "./Section";
 
 export default function About() {
@@ -12,13 +12,6 @@ export default function About() {
         </div>
 
         <div className="md:col-span-2">
-          {profile.photo && (
-            <img
-              src={`${import.meta.env.BASE_URL}${profile.photo}`}
-              alt={`Foto ${profile.name}`}
-              className="mb-6 aspect-[4/5] w-full max-w-xs rounded-lg border border-line object-cover"
-            />
-          )}
           <dl className="border-t border-line text-sm">
             {about.facts.map((f) => (
               <div key={f.label} className="grid grid-cols-[6rem_1fr] gap-3 border-b border-line py-3">

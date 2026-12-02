@@ -5,7 +5,7 @@
 export const profile = {
   name: "Ahmad Fahmirifa Fahrurozi",
   shortName: "Fahmi",
-  headline: "AI Engineer & Security Developer.",
+  headline: "AI Engineer & Security Developer",
   intro:
     "Mahasiswa Informatika UIN Sultan Maulana Hasanuddin Banten. Saya mereplikasi riset deep learning untuk citra medis, membangun toolkit keamanan jaringan, dan menyusun systematic literature review.",
   location: "Serang, Indonesia",

@@ -39,10 +39,14 @@ function StatCard({ item, index }) {
     <motion.article
       ref={ref}
       variants={fadeUp}
-      className="rounded-xl border border-line bg-surface/50 p-6"
+      className="border-t border-line pt-6"
     >
-      <motion.p className="font-mono text-4xl leading-none tabular-nums text-ink sm:text-5xl">{display}</motion.p>
-      <p className="mt-5 text-sm font-medium">{item.label}</p>
+      <motion.p
+        className={`font-mono text-4xl leading-none tabular-nums sm:text-5xl ${index === 0 ? "text-brand" : "text-ink"}`}
+      >
+        {display}
+      </motion.p>
+      <p className="mt-4 text-sm font-medium">{item.label}</p>
       <p className="mt-1 font-mono text-xs leading-relaxed text-muted">{item.detail}</p>
     </motion.article>
   );
@@ -60,11 +64,11 @@ export default function Stats() {
           className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
         >
           <motion.div variants={fadeUp}>
-            <p className="text-xs font-medium text-brand">Angka singkat</p>
+            <p className="font-mono text-xs text-muted">Angka singkat</p>
             <h2 className="mt-3 font-display text-3xl font-medium tracking-tight sm:text-4xl">Dampak yang bisa dihitung</h2>
           </motion.div>
           <motion.p variants={fadeUp} className="max-w-sm text-sm leading-relaxed text-muted">
-            Empat metrik dari proyek AI dan keamanan jaringan yang gw bangun.
+            Empat metrik dari proyek AI dan keamanan jaringan yang saya bangun.
           </motion.p>
         </motion.div>
 
@@ -73,7 +77,7 @@ export default function Stats() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: "some" }}
-          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
         >
           {stats.map((item, index) => (
             <StatCard key={item.label} item={item} index={index} />

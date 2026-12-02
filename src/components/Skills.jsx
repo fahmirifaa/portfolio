@@ -26,13 +26,13 @@ export default function Skills() {
                     <li key={p.slug}>
                       <a
                         href={`#project-${p.slug}`}
-                        className="group block w-28 overflow-hidden rounded-lg border border-line bg-black/10 transition-colors hover:border-brand"
+                        className="group block w-28 overflow-hidden rounded-lg border border-line transition-colors hover:border-brand"
                       >
                         <img
                           src={`${import.meta.env.BASE_URL}${p.image}`}
                           alt={p.label}
                           loading="lazy"
-                          className="h-16 w-full object-contain p-1"
+                          className="aspect-[16/10] w-full object-cover object-top"
                         />
                         <span className="block truncate px-2 py-1 text-xs text-muted group-hover:text-brand">
                           {p.label}

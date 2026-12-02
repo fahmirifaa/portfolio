@@ -14,7 +14,7 @@ export default function Hero() {
     <section id="home" className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-20 pt-16 sm:pt-20 lg:grid-cols-12 lg:gap-12 lg:pb-28">
       <motion.div variants={stagger} initial="hidden" animate="show" className="lg:col-span-7">
         <motion.p variants={fadeUp} className="flex items-center gap-2 text-xs text-muted">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
           Tersedia untuk magang
         </motion.p>
 
@@ -92,16 +92,12 @@ export default function Hero() {
         transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
         className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
       >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line bg-surface sm:aspect-square lg:aspect-[4/5]">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line">
           <img
             src={`${import.meta.env.BASE_URL}${profile.photo}`}
             alt={`Foto ${profile.name}`}
             className="h-full w-full object-cover object-top"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-          <span className="absolute bottom-4 left-4 rounded-md border border-white/20 bg-black/40 px-2 py-1 font-mono text-xs text-white">
-            Informatika · UIN Banten
-          </span>
         </div>
         <figcaption className="mt-3 text-sm text-muted">{profile.figureCaption}</figcaption>
       </motion.figure>

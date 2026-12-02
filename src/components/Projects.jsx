@@ -42,7 +42,7 @@ export default function Projects() {
             whileTap={{ scale: 0.98 }}
             className={`rounded-lg border px-4 py-1.5 text-sm transition-colors ${
               active === c.id
-                ? "border-brand bg-brand text-paper"
+                ? "border-ink bg-ink text-paper"
                 : "border-line text-muted hover:border-brand hover:text-brand"
             }`}
           >
@@ -73,17 +73,17 @@ export default function Projects() {
                 <button
                   type="button"
                   onClick={() => setPreview(p)}
-                  className="mt-4 block w-full overflow-hidden rounded-lg border border-line bg-black/10 transition-colors hover:border-brand"
+                  className="relative mt-4 block w-full overflow-hidden rounded-lg border border-line transition-colors hover:border-brand"
                   aria-label={`Lihat bukti ${p.title}`}
                 >
                   <img
                     src={src(p.image)}
                     alt={p.imageAlt}
                     loading="lazy"
-                    className="h-48 w-full object-contain p-2"
+                    className="aspect-[16/10] w-full object-contain p-3"
                   />
-                  <span className="block border-t border-line px-3 py-2 text-left font-mono text-xs text-muted">
-                    Lihat bukti
+                  <span className="absolute right-2 top-2 rounded-md bg-paper/85 px-2 py-1 font-mono text-[11px] leading-none text-muted backdrop-blur-sm">
+                    Bukti
                   </span>
                 </button>
               </div>
@@ -91,8 +91,8 @@ export default function Projects() {
               <div className="mt-5 flex flex-1 flex-col">
                 <p className="leading-relaxed">{p.description}</p>
                 {p.result && (
-                  <p className="mt-3 rounded-lg border-l-2 border-brand bg-surface px-3 py-2 text-sm leading-relaxed">
-                    <span className="font-semibold text-brand">Hasil: </span>{p.result}
+                  <p className="mt-3 border-l-2 border-brand pl-3 text-sm leading-relaxed text-muted">
+                    <span className="font-medium text-ink">Hasil: </span>{p.result}
                   </p>
                 )}
                 <ul className="mt-4 flex flex-wrap gap-2">
