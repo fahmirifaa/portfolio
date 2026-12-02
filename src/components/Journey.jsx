@@ -27,11 +27,8 @@ export default function Journey() {
         ))}
       </ol>
 
-      <h3 className="mt-14 font-display text-2xl font-medium">Sertifikat</h3>
-      <p className="mt-2 max-w-xl text-muted">
-        Kredensial yang tercatat di profil LinkedIn, semester 2025&ndash;2026. Setiap foto sertifikat bisa dibuka.
-      </p>
-      <ol className="mt-8 grid max-w-5xl gap-x-8 gap-y-2 sm:grid-cols-2">
+      <h3 className="mt-14 font-display text-2xl font-medium">Sertifikat yang saya raih</h3>
+      <ol className="mt-6 grid max-w-5xl gap-x-8 gap-y-2 sm:grid-cols-2">
         {certifications.map((cert, i) => (
           <li key={cert.name} className="border-t border-line py-5">
             <button

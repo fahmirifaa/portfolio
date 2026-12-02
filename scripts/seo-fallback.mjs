@@ -36,7 +36,7 @@ const fallback = `
       ${timeline
         .map((t) => `<article><h3>${esc(t.title)}</h3><p>${esc(t.period)}</p><p>${esc(t.description)}</p></article>`)
         .join("\n      ")}
-      <h2>Sertifikat</h2>
+      <h2>Sertifikat yang saya raih</h2>
       ${certifications
         .map((c) => `<article><h3>${esc(c.name)}</h3><p>${esc(c.issuer)} - ${esc(c.issued)}${c.credentialId ? ` - ID ${esc(c.credentialId)}` : ""}</p></article>`)
         .join("\n      ")}
