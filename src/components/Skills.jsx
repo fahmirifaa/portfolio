@@ -21,12 +21,12 @@ export default function Skills() {
             {g.proof?.length > 0 && (
               <div className="mt-5 border-t border-line pt-3">
                 <p className="font-mono text-xs text-muted">Bukti</p>
-                <ul className="mt-2 flex flex-wrap gap-3">
+                <ul className="mt-2 grid grid-cols-2 gap-2">
                   {g.proof.map((p) => (
                     <li key={p.slug}>
                       <a
                         href={`#project-${p.slug}`}
-                        className="group block w-28 overflow-hidden rounded-lg border border-line transition-colors hover:border-brand"
+                        className="group block overflow-hidden rounded-lg border border-line transition-colors hover:border-brand"
                       >
                         <img
                           src={`${import.meta.env.BASE_URL}${p.image}`}
