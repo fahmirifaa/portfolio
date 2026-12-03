@@ -29,7 +29,7 @@ const fallback = `
           (p) =>
             `<article><h3>${esc(p.title)}</h3><p>${esc(p.type)}</p><p>${esc(p.description)}</p>${
               p.result ? `<p>Hasil: ${esc(p.result)}</p>` : ""
-            }</article>`,
+            }${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.title)}" loading="lazy">` : ""}</article>`,
         )
         .join("\n      ")}
       <h2>Riwayat</h2>
@@ -44,51 +44,45 @@ const fallback = `
       <p>Email: <a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a></p>
     </div>`;
 
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  alternateName: profile.shortName,
+  url: site,
+  jobTitle: profile.headline,
+  description: profile.intro,
+  image: `${site}/${profile.photo}`,
+  email: `mailto:${profile.email}`,
+  alumniOf: { "@type": "CollegeOrUniversity", name: "UIN Sultan Maulana Hasanuddin Banten" },
+  knowsAbout: skillGroups.flatMap((g) => g.items),
+  sameAs: [profile.github, profile.linkedin].filter(Boolean),
+};
+const structuredData = `<script type="application/ld+json">${JSON.stringify(personSchema)}</script>`;
+
 const htmlPath = path.join(dist, "index.html");
 const html = await readFile(htmlPath, "utf8");
 if (!html.includes('<div id="root"></div>')) throw new Error("Root div tidak ditemukan di dist/index.html");
-await writeFile(htmlPath, html.replace('<div id="root"></div>', `<div id="root">${fallback}</div>`));
+let outHtml = html.replace('<div id="root"></div>', `<div id="root">${fallback}</div>`);
+if (!outHtml.includes('application/ld+json')) outHtml = outHtml.replace("</head>", `  ${structuredData}\n  </head>`);
+await writeFile(htmlPath, outHtml);
 
 const today = new Date().toISOString().slice(0, 10);
 
-// Generate sitemap with all projects + root + about + skills + contact
-const projectUrls = projects
-  .map(
-    (p) => `  <url>\n    <loc>${site}/#project-${p.slug}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`,
-  )
-  .join("\n");
-
+// Satu halaman SPA: fragment (#about, #project-...) bukan URL terpisah bagi Google.
 const otherUrls = `
   <url>
     <loc>${site}/</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>${site}/#about</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>${site}/#skills</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>${site}/#contact</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
   </url>`;
 
 await writeFile(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 await writeFile(
   path.join(dist, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${projectUrls}${otherUrls}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${otherUrls}\n</urlset>\n`,
 );
 
 console.log(`SEO fallback: ${projects.length} proyek, ${timeline.length} riwayat — ${today}`);
-console.log("Sitemap generated with", projects.length, "project URLs + 4 other pages");
+console.log("Sitemap generated with 1 root URL (SPA: fragments are same URL)");
