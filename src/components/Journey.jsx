@@ -28,7 +28,7 @@ export default function Journey() {
       </ol>
 
       <h3 className="mt-14 font-display text-2xl font-medium">Sertifikat yang saya raih</h3>
-      <ol className="mt-6 grid max-w-5xl items-start gap-x-8 gap-y-6 sm:grid-cols-2">
+      <ol className="mt-6 grid max-w-5xl grid-cols-2 items-start gap-3 sm:gap-x-8 sm:gap-y-6">
         {certifications.map((cert, i) => (
           <li key={cert.name} className="border-t border-line py-5">
             <button
