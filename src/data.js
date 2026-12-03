@@ -21,6 +21,7 @@ export const nav = [
   { label: "Tentang", href: "#about" },
   { label: "Keahlian", href: "#skills" },
   { label: "Proyek", href: "#projects" },
+  { label: "Publikasi", href: "#publications" },
   { label: "Riwayat", href: "#journey" },
   { label: "Kontak", href: "#contact" },
 ];
@@ -246,6 +247,23 @@ export const timeline = [
     title: "Anggota Departemen Pemberdayaan Aparatur Organisasi, HMPS Informatika",
     period: "2026",
     description: "Terus terlibat dalam kegiatan organisasi dan pengembangan anggota.",
+  },
+];
+
+export const publications = [
+  {
+    slug: "jati-distance-bounding-2026",
+    title:
+      "Integrasi Konstanta Relativistik Kecepatan Cahaya dalam Protokol Distance-Bounding untuk Mitigasi Relay Attack pada Keamanan Data Kritis Berbasis Simulasi",
+    journal: "JATI (Jurnal Mahasiswa Teknik Informatika)",
+    volume: "Vol. 10, No. 2",
+    date: "April 2026",
+    pages: "hlm. 2018–2022",
+    authors: "Achmad Maulana, Ahmad Fahmirifa Fahrurozi, Raihan Khairul Annas, Rio Gunawan, Ahza Zulfi Afif",
+    pdf: "publications/jati-distance-bounding-2026.pdf",
+    url: "https://ahmadfahmirifafahrurozi.web.id/publications/jati-distance-bounding-2026.pdf",
+    image: "",
+    imageAlt: "",
   },
 ];
 
