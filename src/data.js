@@ -264,6 +264,8 @@ export const publications = [
     url: "https://ahmadfahmirifafahrurozi.web.id/publications/jati-distance-bounding-2026.pdf",
     image: "",
     imageAlt: "",
+    description:
+      "Penelitian ini mengusulkan model keamanan data berbasis protokol distance-bounding dengan memanfaatkan batas kecepatan cahaya sebagai lapisan verifikasi fisika. Melalui simulasi komputasional, pendekatan ini menunjukkan bahwa pengukuran Round-Trip Time (RTT) dapat membedakan akses pengguna legal dari serangan relay attack tanpa memerlukan analisis kriptografi yang kompleks. Hasil penelitian menambah lapisan keamanan fisika pada sistem autentikasi jaringan modern, khususnya untuk IoT dan sistem kritis.",
   },
 ];
 

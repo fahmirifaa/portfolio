@@ -35,7 +35,7 @@ const fallback = `
       <h2>Publikasi</h2>
       ${publications.map(
         (p) =>
-          `<article><h3>${esc(p.title)}</h3><p>${esc(p.journal)} · ${esc(p.volume)} · ${esc(p.date)} · ${esc(p.pages)}</p><p>${esc(p.authors)}</p>${p.url ? `<p><a href="${esc(p.url)}" target="_blank">Baca PDF</a></p>` : ""}</article>`,
+          `<article><h3>${esc(p.title)}</h3><p>${esc(p.journal)} · ${esc(p.volume)} · ${esc(p.date)} · ${esc(p.pages)}</p><p>${esc(p.authors)}</p>${p.description ? `<p>${esc(p.description)}</p>` : ""}${p.url ? `<p><a href="${esc(p.url)}" target="_blank">Baca PDF</a></p>` : ""}</article>`,
       ).join("\n      ")}
       <h2>Riwayat</h2>
       ${timeline
@@ -73,6 +73,7 @@ const personSchema = {
       datePublished: "2026-04",
       isPartOf: { "@type": "Periodical", name: p.journal },
       pagination: p.pages.replace("hlm. ", ""),
+      abstract: p.description,
       url: p.url || `${site}/${p.pdf}`,
     })),
   ],

@@ -56,54 +56,56 @@ export default function Projects() {
         variants={stagger}
         initial="hidden"
         animate="show"
-        className="grid grid-cols-1 gap-6 md:grid-cols-2"
+        className="grid grid-cols-2 gap-3 sm:gap-6"
       >
           {visible.map((p) => (
             <motion.li
               key={p.slug}
               id={`project-${p.slug}`}
               variants={fadeUp}
-              className="group flex flex-col rounded-xl border border-line bg-surface/50 p-5"
+              className="group flex flex-col rounded-xl border border-line bg-surface/50 p-3 sm:p-5"
             >
               <div className="flex flex-1 flex-col">
-                <h3 className="font-display text-2xl font-medium leading-snug transition-colors group-hover:text-brand">
+                <h3 className="font-display text-base font-medium leading-snug transition-colors group-hover:text-brand sm:text-2xl">
                   {p.title}
                 </h3>
-                <p className="mt-1 text-sm text-muted">{p.type}</p>
+                <p className="mt-1 text-[11px] text-muted sm:text-sm">{p.type}</p>
                 <button
                   type="button"
                   onClick={() => setPreview(p)}
-                  className="relative mt-4 block w-full overflow-hidden rounded-lg border border-line transition-colors hover:border-brand"
+                  className="relative mt-3 block w-full overflow-hidden rounded-lg border border-line transition-colors hover:border-brand sm:mt-4"
                   aria-label={`Lihat bukti ${p.title}`}
                 >
                   <img
                     src={src(p.image)}
                     alt={p.imageAlt}
                     loading="lazy"
-                    className="aspect-[16/10] w-full object-contain p-3"
+                    className="aspect-[4/3] w-full object-contain p-2 sm:aspect-[16/10] sm:p-3"
                   />
-                  <span className="absolute right-2 top-2 rounded-md bg-paper/85 px-2 py-1 font-mono text-[11px] leading-none text-muted backdrop-blur-sm">
+                  <span className="absolute right-1.5 top-1.5 rounded-md bg-paper/85 px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted backdrop-blur-sm sm:right-2 sm:top-2 sm:px-2 sm:py-1 sm:text-[11px]">
                     Bukti
                   </span>
                 </button>
               </div>
 
-              <div className="mt-5 flex flex-1 flex-col">
-                <p className="leading-relaxed">{p.description}</p>
+              <div className="mt-3 flex flex-1 flex-col sm:mt-5">
+                <p className="line-clamp-3 text-xs leading-relaxed sm:text-base sm:line-clamp-6">{p.description}</p>
                 {p.result && (
-                  <p className="mt-3 border-l-2 border-brand pl-3 text-sm leading-relaxed text-muted">
+                  <p className="mt-2 border-l-2 border-brand pl-2 text-[10px] leading-relaxed text-muted sm:mt-3 sm:pl-3 sm:text-sm">
                     <span className="font-medium text-ink">Hasil: </span>{p.result}
                   </p>
                 )}
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {p.tags.map((t) => (
-                    <li key={t} className="rounded-md border border-line px-2 py-1 font-mono text-xs text-muted">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
+                {p.tags && p.tags.length > 0 && (
+                  <ul className="mt-3 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
+                    {p.tags.map((t) => (
+                      <li key={t} className="rounded-md border border-line px-1.5 py-0.5 font-mono text-[10px] text-muted sm:px-2 sm:py-1 sm:text-xs">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {(p.github || p.demo) && (
-                  <div className="mt-4 flex gap-5 text-sm font-medium">
+                  <div className="mt-3 flex gap-3 text-xs font-medium sm:mt-4 sm:gap-5 sm:text-sm">
                     {p.github && (
                       <a href={p.github} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-brand">
                         Lihat kode

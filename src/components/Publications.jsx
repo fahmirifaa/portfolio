@@ -14,7 +14,9 @@ export default function Publications() {
               {p.journal} · {p.volume} · {p.date} · {p.pages}
             </p>
             <h3 className="mt-2 font-display text-xl font-medium leading-snug">{p.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{p.authors}</p>
+            <p className="mt-3 text-sm font-medium text-ink">Ringkasan</p>
+            <p className="mt-1 max-w-2xl leading-relaxed text-muted">{p.description}</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">Penulis: {p.authors}</p>
             <a
               href={src(p.pdf)}
               target="_blank"
