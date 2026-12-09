@@ -91,6 +91,33 @@
    ============================================================ */
 #root { position: relative; z-index: 1; }
 
+.bg-curves {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+.bg-curves svg {
+  width: 100%;
+  min-width: 900px;
+  height: 100%;
+}
+
+.bg-curves path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+@media (max-width: 640px) {
+  .bg-curves {
+    opacity: 0.65;
+  }
+}
+
 /* Fallback SEO: tetap di DOM untuk crawler, tersembunyi visual */
 #seo-fallback {
   position: absolute;
