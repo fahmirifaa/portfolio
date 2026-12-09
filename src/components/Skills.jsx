@@ -24,7 +24,7 @@ function SkillBar({ level }) {
 export default function Skills() {
   return (
     <Section id="skills" title="Keahlian">
-      <motion.div variants={stagger} className="grid gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
+      <motion.div variants={stagger} className="grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-2">
         {skillGroups.map((g) => (
           <motion.div
             key={g.title}
@@ -32,11 +32,11 @@ export default function Skills() {
             className="rounded-xl border border-line bg-surface/40 p-5 transition-colors hover:border-brand/50"
           >
             <span aria-hidden="true" className="mb-4 block h-0.5 w-8 rounded-full bg-brand" />
-            <h3 className="font-display text-xl font-medium">{g.title}</h3>
-            <ul className="mt-4 space-y-3 text-muted">
+            <h3 className="font-display text-2xl font-medium sm:text-3xl">{g.title}</h3>
+            <ul className="mt-5 space-y-4 text-muted">
               {g.items.map((item) => (
                 <li key={item.name}>
-                  <span className="block text-sm leading-snug">{item.name}</span>
+                  <span className="block text-base leading-snug text-ink/90">{item.name}</span>
                   <SkillBar level={item.level} />
                 </li>
               ))}
