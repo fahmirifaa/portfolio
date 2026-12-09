@@ -14,13 +14,7 @@ function SkillBar({ level }) {
         aria-valuemax={100}
         aria-label={`tingkat ${level}%`}
       >
-        <motion.div
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: level / 100 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="h-full origin-left rounded-full bg-brand"
-        />
+        <div className="h-full rounded-full bg-brand" style={{ width: `${level}%` }} />
       </div>
       <span className="font-mono text-[11px] tabular-nums text-muted">{level}%</span>
     </div>
@@ -35,8 +29,9 @@ export default function Skills() {
           <motion.div
             key={g.title}
             variants={fadeUp}
-            className="border-t border-line pt-4"
+            className="rounded-xl border border-line bg-surface/40 p-5 transition-colors hover:border-brand/50"
           >
+            <span aria-hidden="true" className="mb-4 block h-0.5 w-8 rounded-full bg-brand" />
             <h3 className="font-display text-xl font-medium">{g.title}</h3>
             <ul className="mt-4 space-y-3 text-muted">
               {g.items.map((item) => (

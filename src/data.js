@@ -252,21 +252,25 @@ export const projects = [
   },
 ];
 
+// Urutan riwayat dari pengalaman paling awal ke yang terbaru.
 export const timeline = [
   {
+    type: "Pendidikan tinggi",
     title: "Mahasiswa Informatika, UIN Sultan Maulana Hasanuddin Banten",
     period: "2024 – sekarang",
     description: "Fakultas Sains dan Teknologi. Fokus pada kecerdasan buatan, keamanan jaringan, dan citra medis.",
   },
   {
-    title: "Kepala Departemen Pemberdayaan Aparatur Organisasi, HMPS Informatika",
+    type: "Organisasi",
+    title: "Anggota Departemen Pemberdayaan Aparatur Organisasi, HMPS Informatika",
     period: "2025",
-    description: "Memimpin program pemberdayaan anggota bersama tim departemen.",
+    description: "Terlibat dalam kegiatan organisasi, pengembangan anggota, dan kerja kolaboratif bersama tim departemen.",
   },
   {
-    title: "Anggota Departemen Pemberdayaan Aparatur Organisasi, HMPS Informatika",
+    type: "Organisasi",
+    title: "Kepala Departemen Pemberdayaan Aparatur Organisasi, HMPS Informatika",
     period: "2026",
-    description: "Terus terlibat dalam kegiatan organisasi dan pengembangan anggota.",
+    description: "Memimpin program pemberdayaan anggota dan membantu mengoordinasikan kegiatan departemen.",
   },
 ];
 
