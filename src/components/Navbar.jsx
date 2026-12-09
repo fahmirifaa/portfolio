@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll } from "framer-motion";
 import { Palette } from "lucide-react";
 import { profile, nav } from "../data";
@@ -6,11 +6,28 @@ import { MenuIcon, CloseIcon } from "./Icons";
 
 const THEMES = ["light", "dark", "forest", "sunset", "navy"];
 const LABELS = { light: "Terang", dark: "Malam", forest: "Hutan", sunset: "Senja", navy: "Navy" };
+const SECTION_IDS = ["about", "skills", "projects", "publications", "journey", "contact"];
 
 export default function Navbar({ theme, onThemeChange }) {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
   const { scrollYProgress } = useScroll();
   const nextTheme = () => onThemeChange(THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]);
+
+  // Garis bawah nav mengikuti section yang sedang dibaca.
+  useEffect(() => {
+    const onScroll = () => {
+      let current = "";
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.35) current = `#${id}`;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/80 backdrop-blur-xl">
@@ -40,8 +57,18 @@ export default function Navbar({ theme, onThemeChange }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 * i }}
             >
-              <a href={item.href} className="text-sm text-muted transition-colors hover:text-brand">
+              <a
+                href={item.href}
+                aria-current={active === item.href ? "location" : undefined}
+                className="relative inline-block text-sm text-muted transition-colors hover:text-brand"
+              >
                 {item.label}
+                {active === item.href && (
+                  <motion.span
+                    layoutId="nav-underline"
+                    className="absolute inset-x-0 -bottom-2 h-px bg-brand"
+                  />
+                )}
               </a>
             </motion.li>
           ))}

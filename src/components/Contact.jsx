@@ -1,19 +1,47 @@
+import { useState } from "react";
 import { profile } from "../data";
 import Section from "./Section";
 import { GitHubIcon, LinkedInIcon } from "./Icons";
 
 export default function Contact() {
+  const [copied, setCopied] = useState(false);
+  const copyEmail = async () => {
+    try { await navigator.clipboard.writeText(profile.email); setCopied(true); setTimeout(() => setCopied(false), 1600); } catch {}
+  };
   return (
     <Section id="contact" title="Kontak">
       <p className="max-w-2xl font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
         Terbuka untuk magang, kolaborasi riset, dan diskusi teknis.
       </p>
-      <a
-        href={`mailto:${profile.email}`}
-        className="mt-8 inline-block break-all text-xl underline decoration-line underline-offset-8 transition-colors hover:text-brand hover:decoration-brand sm:text-2xl"
-      >
-        {profile.email}
-      </a>
+      <div className="mt-8 flex items-baseline gap-2">
+        <a
+          href={`mailto:${profile.email}`}
+          className="underline decoration-line underline-offset-8 transition-colors hover:text-brand hover:decoration-brand sm:text-2xl"
+        >
+          {profile.email}
+        </a>
+        <button
+          onClick={copyEmail}
+          className={`inline-flex items-center gap-1 rounded-lg border border-line px-2 py-0.5 text-xs font-medium text-ink transition-colors hover:text-brand ${copied ? "bg-brand/10 text-brand" : ""}`}
+          aria-label={copied ? "Sudah disalin" : "Salin email"}
+        >
+          {copied ? "Tersalin" : "Salin email"}
+          <svg
+            width={14}
+            height={14}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="opacity-70"
+          >
+            <line x1="8" y1="6" x2="21" y2="14" />
+            <line x1="21" y1="6" x2="8" y2="14" />
+          </svg>
+        </button>
+      </div>
 
       <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm">
         {profile.github && (

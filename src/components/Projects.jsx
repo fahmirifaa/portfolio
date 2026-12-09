@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { projects, categories } from "../data";
-import Section, { fadeUp, stagger } from "./Section";
+import Section from "./Section";
 
 export default function Projects() {
   const [active, setActive] = useState("all");
@@ -51,19 +51,18 @@ export default function Projects() {
         ))}
       </div>
 
-      <motion.ul
-        key={active}
-        variants={stagger}
-        initial="hidden"
-        animate="show"
-        className="grid grid-cols-2 gap-3 sm:gap-6"
-      >
+      <motion.ul layout className="grid grid-cols-2 gap-3 sm:gap-6">
+        <AnimatePresence mode="popLayout">
           {visible.map((p) => (
             <motion.li
+              layout
               key={p.slug}
               id={`project-${p.slug}`}
-              variants={fadeUp}
-              className="group flex flex-col rounded-xl border border-line bg-surface/50 p-3 sm:p-5"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="group flex flex-col rounded-xl border border-line bg-surface/50 p-3 transition-colors hover:border-brand/50 sm:p-5"
             >
               <div className="flex flex-1 flex-col">
                 <h3 className="font-display text-base font-medium leading-snug transition-colors group-hover:text-brand sm:text-2xl">
@@ -80,10 +79,10 @@ export default function Projects() {
                     src={src(p.image)}
                     alt={p.imageAlt}
                     loading="lazy"
-                    className="aspect-[4/3] w-full object-contain p-2 sm:aspect-[16/10] sm:p-3"
+                    className="aspect-[4/3] w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02] sm:aspect-[16/10] sm:p-3"
                   />
                   <span className="absolute right-1.5 top-1.5 rounded-md bg-paper/85 px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted backdrop-blur-sm sm:right-2 sm:top-2 sm:px-2 sm:py-1 sm:text-[11px]">
-                    Bukti
+                    <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">Bukti ↗</span>
                   </span>
                 </button>
               </div>
@@ -121,6 +120,7 @@ export default function Projects() {
               </div>
             </motion.li>
           ))}
+        </AnimatePresence>
       </motion.ul>
 
       <AnimatePresence>

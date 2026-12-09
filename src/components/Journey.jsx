@@ -16,12 +16,31 @@ export default function Journey() {
 
   return (
     <Section id="journey" title="Riwayat">
-      <ol className="ms-2 max-w-2xl border-s border-line">
+      <motion.ol
+        className="relative ms-2 max-w-2xl"
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12 } } }}
+      >
+        <motion.span
+          aria-hidden="true"
+          variants={{ hidden: { scaleY: 0 }, show: { scaleY: 1, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } } }}
+          className="absolute inset-y-0 start-0 w-px origin-top bg-line"
+        />
         {timeline.map((item) => {
           const org = item.type === "Organisasi";
           return (
-            <li key={item.title} className="relative pb-10 ps-8 last:pb-0">
-              <span
+            <motion.li
+              key={item.title}
+              variants={{
+                hidden: { opacity: 0, y: 10 },
+                show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
+              }}
+              className="relative pb-10 ps-8 last:pb-0"
+            >
+              <motion.span
+                variants={{ hidden: { scale: 0 }, show: { scale: 1, transition: { duration: 0.3, delay: 0.1 } } }}
                 className={`absolute -start-[6px] top-2 h-3 w-3 rounded-full border-2 bg-paper ${org ? "border-accent" : "border-brand"}`}
                 aria-hidden="true"
               />
@@ -36,10 +55,10 @@ export default function Journey() {
               </div>
               <h3 className="mt-1 font-display text-xl font-medium">{item.title}</h3>
               <p className="mt-2 leading-relaxed text-muted">{item.description}</p>
-            </li>
+            </motion.li>
           );
         })}
-      </ol>
+      </motion.ol>
 
       <h3 className="mt-14 font-display text-2xl font-medium">Sertifikat yang saya raih</h3>
       <ol className="mt-6 grid max-w-5xl grid-cols-2 items-start gap-3 sm:gap-x-8 sm:gap-y-6">

@@ -87,9 +87,9 @@ export default function Hero() {
       </motion.div>
 
       <motion.figure
-        initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-        animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
-        transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
         className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
       >
         <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line">
@@ -98,6 +98,18 @@ export default function Hero() {
             alt={`Foto ${profile.name}`}
             className="h-full w-full object-cover object-top"
           />
+          <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+            {[0, 1, 2, 3, 4, 5].map((tile) => (
+              <motion.span
+                key={tile}
+                initial={{ scaleY: 1 }}
+                animate={{ scaleY: 0 }}
+                transition={{ duration: 0.6, delay: 0.04 * tile, ease: [0.22, 1, 0.36, 1] }}
+                style={{ left: `${(tile % 3) * 33.333}%` }}
+                className={`absolute ${tile < 3 ? "top-0 origin-top" : "bottom-0 origin-bottom"} h-1/2 w-1/3 bg-paper`}
+              />
+            ))}
+          </div>
         </div>
         <figcaption className="mt-3 text-sm text-muted">{profile.figureCaption}</figcaption>
       </motion.figure>
