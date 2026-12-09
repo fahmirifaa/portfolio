@@ -2,6 +2,31 @@ import { motion } from "framer-motion";
 import { skillGroups } from "../data";
 import Section, { fadeUp, stagger } from "./Section";
 
+// Skill level bar: simple, quiet, no gradients or glows.
+function SkillBar({ level }) {
+  return (
+    <div className="mt-1 flex items-center gap-2">
+      <div
+        className="h-1 flex-1 overflow-hidden rounded-full bg-line"
+        role="progressbar"
+        aria-valuenow={level}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label={`tingkat ${level}%`}
+      >
+        <motion.div
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: level / 100 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="h-full origin-left rounded-full bg-brand"
+        />
+      </div>
+      <span className="font-mono text-[11px] tabular-nums text-muted">{level}%</span>
+    </div>
+  );
+}
+
 export default function Skills() {
   return (
     <Section id="skills" title="Keahlian">
@@ -13,9 +38,12 @@ export default function Skills() {
             className="border-t border-line pt-4"
           >
             <h3 className="font-display text-xl font-medium">{g.title}</h3>
-            <ul className="mt-4 space-y-2 text-muted">
+            <ul className="mt-4 space-y-3 text-muted">
               {g.items.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item.name}>
+                  <span className="block text-sm leading-snug">{item.name}</span>
+                  <SkillBar level={item.level} />
+                </li>
               ))}
             </ul>
             {g.proof?.length > 0 && (
@@ -46,6 +74,9 @@ export default function Skills() {
           </motion.div>
         ))}
       </motion.div>
+      <p className="mt-8 text-xs text-muted">
+        Persentase = estimasi pribadi berdasarkan proyek & praktik, bukan sertifikasi resmi.
+      </p>
     </Section>
   );
 }

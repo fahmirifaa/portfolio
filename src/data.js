@@ -11,7 +11,7 @@ export const profile = {
   location: "Serang, Indonesia",
   email: "ahmadfahmirifafahruroji@gmail.com",
   github: "https://github.com/fahmirifaa",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/ahmad-fahmirifa-fahrurozi-93697843b/",
   cv: "cv-fahmi.pdf",
   photo: "foto.jpg",
   figureCaption: "Ahmad Fahmirifa Fahrurozi — Informatika, UIN Sultan Maulana Hasanuddin Banten.",
@@ -40,14 +40,15 @@ export const about = {
   ],
 };
 
+// level = estimasi pribadi (0–100), bukan sertifikasi resmi.
 export const skillGroups = [
   {
     title: "Kecerdasan buatan",
     items: [
-      "Python (PyTorch, TensorFlow/Keras)",
-      "Deep learning & citra medis",
-      "Machine learning: klasifikasi & clustering",
-      "Replikasi paper & penulisan ilmiah",
+      { name: "Python (PyTorch, TensorFlow/Keras)", level: 85 },
+      { name: "Deep learning & citra medis", level: 80 },
+      { name: "Machine learning: klasifikasi & clustering", level: 78 },
+      { name: "Replikasi paper & penulisan ilmiah", level: 85 },
     ],
     proof: [
       { label: "Kurva akurasi tumor", slug: "tumor-otak", image: "project-tumor.png" },
@@ -56,13 +57,32 @@ export const skillGroups = [
   },
   {
     title: "Keamanan & aplikasi",
-    items: ["Tool keamanan jaringan", "PySide6", "Flutter", "React & Framer Motion"],
+    items: [
+      { name: "Tool keamanan jaringan", level: 82 },
+      { name: "PySide6", level: 76 },
+      { name: "Flutter", level: 70 },
+      { name: "React & Framer Motion", level: 74 },
+    ],
     proof: [{ label: "Tampilan CyberHunt", slug: "portguard", image: "project-portguard.png" }],
   },
   {
     title: "Riset & pendukung",
-    items: ["Pipeline SLR & diagram PRISMA", "Penulisan ilmiah", "Git & GitHub", "Microsoft Word & Excel"],
+    items: [
+      { name: "Pipeline SLR & diagram PRISMA", level: 85 },
+      { name: "Penulisan ilmiah", level: 82 },
+      { name: "Git & GitHub", level: 75 },
+      { name: "LaTeX / Markdown", level: 70 },
+    ],
     proof: [{ label: "Diagram PRISMA SLR", slug: "slr", image: "project-slr.png" }],
+  },
+  {
+    title: "Perkantoran & teknis",
+    items: [
+      { name: "Microsoft Word", level: 90 },
+      { name: "Microsoft Excel", level: 85 },
+      { name: "Microsoft PowerPoint", level: 80 },
+      { name: "Troubleshooting dasar perangkat", level: 72 },
+    ],
   },
 ];
 

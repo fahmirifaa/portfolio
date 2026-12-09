@@ -20,7 +20,14 @@ const fallback = `
       <h2>Keahlian</h2>
       ${skillGroups
         .map(
-          (g) => `<section><h3>${esc(g.title)}</h3><ul>${g.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></section>`,
+          (g) =>
+            `<section><h3>${esc(g.title)}</h3><ul>${g.items
+              .map((i) => {
+                const name = typeof i === "string" ? i : i.name;
+                const level = typeof i === "string" ? "" : ` (${i.level}% estimasi pribadi)`;
+                return `<li>${esc(name)}${esc(level)}</li>`;
+              })
+              .join("")}</ul></section>`,
         )
         .join("\n      ")}
       <h2>Proyek</h2>
@@ -63,7 +70,7 @@ const personSchema = {
       image: `${site}/${profile.photo}`,
       email: `mailto:${profile.email}`,
       alumniOf: { "@type": "CollegeOrUniversity", name: "UIN Sultan Maulana Hasanuddin Banten" },
-      knowsAbout: skillGroups.flatMap((g) => g.items),
+      knowsAbout: skillGroups.flatMap((g) => g.items.map((i) => (typeof i === "string" ? i : i.name))),
       sameAs: [profile.github, profile.linkedin].filter(Boolean),
     },
     ...publications.map((p) => ({
