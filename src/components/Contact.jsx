@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Check, Copy } from "lucide-react";
 import { profile } from "../data";
 import Section from "./Section";
 import { GitHubIcon, LinkedInIcon } from "./Icons";
@@ -21,25 +22,13 @@ export default function Contact() {
           {profile.email}
         </a>
         <button
+          type="button"
           onClick={copyEmail}
           className={`inline-flex items-center gap-1 rounded-lg border border-line px-2 py-0.5 text-xs font-medium text-ink transition-colors hover:text-brand ${copied ? "bg-brand/10 text-brand" : ""}`}
           aria-label={copied ? "Sudah disalin" : "Salin email"}
         >
           {copied ? "Tersalin" : "Salin email"}
-          <svg
-            width={14}
-            height={14}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="opacity-70"
-          >
-            <line x1="8" y1="6" x2="21" y2="14" />
-            <line x1="21" y1="6" x2="8" y2="14" />
-          </svg>
+          {copied ? <Check size={13} /> : <Copy size={13} />}
         </button>
       </div>
 
