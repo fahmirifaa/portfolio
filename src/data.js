@@ -10,6 +10,7 @@ export const profile = {
     "Mahasiswa Informatika UIN Sultan Maulana Hasanuddin Banten. Saya mereplikasi riset deep learning untuk citra medis, membangun toolkit keamanan jaringan, dan menyusun systematic literature review.",
   location: "Serang, Indonesia",
   email: "ahmadfahmirifafahruroji@gmail.com",
+  campusEmail: "241730025.ahmadfahmirifafahrurozi@uinbanten.ac.id",
   github: "https://github.com/fahmirifaa",
   linkedin: "https://www.linkedin.com/in/ahmad-fahmirifa-fahrurozi-93697843b/",
   cv: "cv-fahmi.pdf",

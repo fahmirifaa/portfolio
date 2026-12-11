@@ -14,22 +14,32 @@ export default function Contact() {
       <p className="max-w-2xl font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
         Terbuka untuk magang, kolaborasi riset, dan diskusi teknis.
       </p>
-      <div className="mt-8 flex items-baseline gap-2">
-        <a
-          href={`mailto:${profile.email}`}
-          className="underline decoration-line underline-offset-8 transition-colors hover:text-brand hover:decoration-brand sm:text-2xl"
-        >
-          {profile.email}
-        </a>
-        <button
-          type="button"
-          onClick={copyEmail}
-          className={`inline-flex items-center gap-1 rounded-lg border border-line px-2 py-0.5 text-xs font-medium text-ink transition-colors hover:text-brand ${copied ? "bg-brand/10 text-brand" : ""}`}
-          aria-label={copied ? "Sudah disalin" : "Salin email"}
-        >
-          {copied ? "Tersalin" : "Salin email"}
-          {copied ? <Check size={13} /> : <Copy size={13} />}
-        </button>
+      <div className="mt-8 space-y-3">
+        <div className="flex flex-wrap items-baseline gap-2">
+          <a
+            href={`mailto:${profile.email}`}
+            className="underline decoration-line underline-offset-8 transition-colors hover:text-brand hover:decoration-brand sm:text-2xl"
+          >
+            {profile.email}
+          </a>
+          <button
+            type="button"
+            onClick={copyEmail}
+            className={`inline-flex items-center gap-1 rounded-lg border border-line px-2 py-0.5 text-xs font-medium text-ink transition-colors hover:text-brand ${copied ? "bg-brand/10 text-brand" : ""}`}
+            aria-label={copied ? "Sudah disalin" : "Salin email"}
+          >
+            {copied ? "Tersalin" : "Salin email"}
+            {copied ? <Check size={13} /> : <Copy size={13} />}
+          </button>
+        </div>
+        {profile.campusEmail && (
+          <a
+            href={`mailto:${profile.campusEmail}`}
+            className="block text-sm text-muted underline decoration-line underline-offset-4 transition-colors hover:text-brand hover:decoration-brand sm:text-base"
+          >
+            Email kampus: {profile.campusEmail}
+          </a>
+        )}
       </div>
 
       <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm">

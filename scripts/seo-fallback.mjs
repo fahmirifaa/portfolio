@@ -54,6 +54,7 @@ const fallback = `
         .join("\n      ")}
       <h2>Kontak</h2>
       <p>Email: <a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a></p>
+      ${profile.campusEmail ? `<p>Email kampus: <a href="mailto:${esc(profile.campusEmail)}">${esc(profile.campusEmail)}</a></p>` : ""}
     </div>`;
 
 const personSchema = {
